@@ -1,0 +1,22 @@
+    const CATEGORIES = [
+
+      {id:'acil', name:'Acil İlaçlar', color:'red', icon:'siren'},
+      {id:'antibiyotik', name:'Antibiyotikler', color:'green', icon:'shield'},
+      {id:'antiepileptik', name:'Antiepileptikler', color:'purple', icon:'brain'},
+      {id:'sedasyon', name:'Sedasyon / Analjezi', color:'orange', icon:'drop'},
+      {id:'inotrop', name:'İnotrop / Vazopressör', color:'navy', icon:'heart'},
+      {id:'astim-anafilaksi', name:'Astım / Anafilaksi', color:'blue', icon:'lung'},
+      {id:'yenidogan', name:'Yenidoğan İlaçları', color:'pink', icon:'baby'},
+      {id:'cybu', name:'ÇYBÜ İlaçları', color:'purple', icon:'monitor'},
+      {id:'sivi-elektrolit', name:'Sıvı / Elektrolit', color:'turquoise', icon:'drop'},
+      {id:'diyabet-dka', name:'Diyabet / DKA', color:'amber', icon:'drop'},
+      {id:'antidot', name:'Antidotlar', color:'yellow', icon:'triangle'},
+      {id:'antipiretik', name:'Antipiretik / Analjezik', color:'turquoise', icon:'pill'},
+      {id:'kronik-kardiyak', name:'Kronik Kardiyovasküler', color:'red', icon:'heart'},
+      {id:'endokrin', name:'Endokrin', color:'pink', icon:'drop'},
+      {id:'hematoloji-vitamin', name:'Hematoloji / Vitamin', color:'blue', icon:'drop'},
+      {id:'gis', name:'Gastroenteroloji', color:'orange', icon:'pill'},
+      {id:'alerji', name:'Alerji / Antihistaminik', color:'turquoise', icon:'shield'},
+      {id:'norolojik', name:'Nörolojik (Kronik)', color:'purple', icon:'brain'},
+      {id:'topikal', name:'Topikal / Diğer', color:'green', icon:'pill'},
+    ];

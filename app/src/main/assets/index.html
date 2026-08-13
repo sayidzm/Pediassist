@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PediAsist — UI Prototipi</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+<div class="harness">
+    <div class="stage-wrap">
+        <div class="app-shell" id="phone" data-theme="light">
+            <div class="statusbar on-light" id="statusbar">
+                <span>9:41</span>
+                <span class="sb-icons">📶 📡 🔋</span>
+            </div>
+            <div class="app">
+                <div class="screens" id="screens">
+                    <!-- ============ ANA SAYFA ============ -->
+                    <div class="screen active" id="screen-home">
+                        <div class="hero">
+                            <div class="hero-brand">
+                                <span class="emoji">🏥</span>
+                                <div><h1>PediAsist</h1></div>
+                            </div>
+                            <div class="search-field" data-action-click="goTo('search')">
+                                <span class="emoji">🔍</span>
+                                <input type="text" placeholder="İlaç, hastalık, hesaplama veya algoritma ara" readonly>
+                            </div>
+                        </div>
+
+                        <div class="offline-badge">✅ Çevrimdışı kullanıma hazır · Kaynaklar güncel (Tem 2026)</div>
+
+                        <div class="section"><div class="section-head"><h2>Hızlı Araçlar</h2></div></div>
+                        <div class="hscroll">
+                            <div class="quick-tool" data-action-click="openCalcDetail('weight-dose')"><div class="ebadge md" style="background:var(--teal-tint);">💊</div><span>Doz Hesapla</span></div>
+                            <div class="quick-tool" data-action-click="openCalcDetail('holliday-segar')"><div class="ebadge md" style="background:var(--babyblue-tint);">💧</div><span>İdame Sıvısı</span></div>
+                            <div class="quick-tool" data-action-click="goTo('growth')"><div class="ebadge md" style="background:var(--purple-tint);">📈</div><span>Büyüme Eğrisi</span></div>
+                            <div class="quick-tool" data-action-click="goTo('vaccines')"><div class="ebadge md" style="background:var(--green-tint);">📅</div><span>Aşı Takvimi</span></div>
+                            <div class="quick-tool" data-action-click="openCalcDetail('gir')"><div class="ebadge md" style="background:var(--babyblue-tint);">🍼</div><span>GIR Hesapla</span></div>
+                            <div class="quick-tool" data-action-click="openCalcDetail('corrected-sodium')"><div class="ebadge md" style="background:var(--amber-tint);">🧂</div><span>Düzeltilmiş Sodyum</span></div>
+                            <div class="quick-tool" data-action-click="openCalcDetail('bsa')"><div class="ebadge md" style="background:var(--pink-tint);">📏</div><span>Vücut Yüzey Alanı</span></div>
+                            <div class="quick-tool" data-action-click="openCalcDetail('schwartz-gfr')"><div class="ebadge md" style="background:var(--teal-tint);">🩺</div><span>GFR Hesapla</span></div>
+                        </div>
+
+                        <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Acil Erişim</h2></div></div>
+                        <div class="hscroll">
+                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🫀</div><span>Kardiyopulmoner Arrest</span></div>
+                            <div class="emergency-card" data-action-click="goTo('emergency-steps')"><div class="ebadge lg" style="background:var(--red-tint);">🚨</div><span>Anafilaksi</span></div>
+                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🧠</div><span>Status Epileptikus</span></div>
+                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🦠</div><span>Septik Şok</span></div>
+                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🩸</div><span>DKA</span></div>
+                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🌬️</div><span>Astım Atağı</span></div>
+                        </div>
+
+                        <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Favorilerim</h2><a data-action-click="goTo('favorites')">Tümü</a></div></div>
+                        <div class="hscroll">
+                            <div class="fav-item" data-action-click="goTo('drug-detail')">
+                                <div class="fi-top"><div class="ebadge sm" style="background:var(--red-tint);">💉</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
+                                <div class="fi-name">Adrenalin</div><div class="fi-type">İlaç</div>
+                            </div>
+                            <div class="fav-item" data-action-click="showToast('Midazolam detay sayfası bir sonraki sürümde')">
+                                <div class="fi-top"><div class="ebadge sm" style="background:var(--babyblue-tint);">💊</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
+                                <div class="fi-name">Midazolam</div><div class="fi-type">İlaç</div>
+                            </div>
+                            <div class="fav-item" data-action-click="goTo('calc-result')">
+                                <div class="fi-top"><div class="ebadge sm" style="background:var(--teal-tint);">💧</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
+                                <div class="fi-name">Holliday–Segar</div><div class="fi-type">Hesaplama</div>
+                            </div>
+                            <div class="fav-item" data-action-click="showToast('DKA protokol sayfası bir sonraki sürümde')">
+                                <div class="fi-top"><div class="ebadge sm" style="background:var(--red-tint);">🩸</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
+                                <div class="fi-name">DKA Tedavisi</div><div class="fi-type">Acil Algoritma</div>
+                            </div>
+                        </div>
+
+                        <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Son Görüntülenenler</h2></div></div>
+                        <div class="hscroll">
+                            <div class="recent-item" data-action-click="goTo('drugs')"><div class="ebadge sm" style="background:var(--navy-tint);">💊</div><div class="fi-name" style="margin-top:6px;">Vankomisin</div><div class="fi-type">İlaç</div></div>
+                            <div class="recent-item" data-action-click="goTo('emergency-hub')"><div class="ebadge sm" style="background:var(--amber-tint);">⚡</div><div class="fi-name" style="margin-top:6px;">Hiperkalemi Tedavisi</div><div class="fi-type">Acil Algoritma</div></div>
+                            <div class="recent-item" data-action-click="goTo('calc-hub')"><div class="ebadge sm" style="background:var(--teal-tint);">🩺</div><div class="fi-name" style="margin-top:6px;">Schwartz GFR</div><div class="fi-type">Hesaplama</div></div>
+                        </div>
+
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ GLOBAL ARAMA ============ -->
+                    <div class="screen" id="screen-search">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('home')">←</button>
+                            <h1 style="font-size:16px;">Arama</h1>
+                        </div>
+                        <div class="search-field" style="margin-top:0;">
+                            <span class="emoji">🔍</span>
+                            <input id="globalSearchInput" type="text" value="" placeholder="İlaç, hastalık, hesaplama veya algoritma ara" data-action-input="queueGlobalSearch()">
+                            <span id="clearSearchBtn" style="color:var(--text-500); cursor:pointer;" data-action-click="clearGlobalSearch()">✕</span>
+                        </div>
+                        <div class="chiprow" id="searchFilterChips">
+                            <div class="chip active" data-filter="all" data-action-click="setSearchFilter('all', this)">Tümü</div>
+                            <div class="chip" data-filter="drug" data-action-click="setSearchFilter('drug', this)">İlaç</div>
+                            <div class="chip" data-filter="calc" data-action-click="setSearchFilter('calc', this)">Hesaplama</div>
+                            <div class="chip" data-filter="emergency" data-action-click="setSearchFilter('emergency', this)">Acil</div>
+                            <div class="chip" data-filter="newborn" data-action-click="setSearchFilter('newborn', this)">Yenidoğan</div>
+                            <div class="chip" data-filter="disease" data-action-click="setSearchFilter('disease', this)">Klinik</div>
+                        </div>
+                        <div class="section" id="searchRecentSection" style="padding-top:2px;"><div class="section-head"><h2>Son Aramalar</h2></div></div>
+                        <div class="chiprow" id="searchRecentChips" style="padding-top:0;"></div>
+                        <div class="section" style="padding-top:6px;"><div class="section-head"><h2 id="searchResultsLabel">Sonuçlar · 0</h2></div></div>
+                        <div id="globalSearchResults"></div>
+                        <div style="height:16px;"></div>
+                    </div>
+
+                    <!-- ============ İLAÇ LİSTESİ ============ -->
+                    <div class="screen" id="screen-drugs">
+                        <div class="hero">
+                            <div class="hero-brand">
+                                <span class="emoji">💊</span>
+                                <div><h1>İlaç Rehberi</h1></div>
+                            </div>
+                            <div class="hero-sub" id="drugsCountSub">163 ilaç · Çevrimdışı erişilebilir</div>
+                            <div class="search-field"><span class="emoji">🔍</span><input type="text" id="drugSearchInput" placeholder="İlaç, etken madde ara" data-action-input="renderDrugList()"></div>
+                        </div>
+                        <div class="chiprow" id="drugCatChips"></div>
+                        <div id="drugListContainer" style="padding-top:4px;"></div>
+                        <div style="height:16px;"></div>
+                    </div>
+
+                    <!-- ============ İLAÇ DETAYI ============ -->
+                    <div class="screen" id="screen-drug-detail">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('drugs')">←</button>
+                            <h1>💉 Adrenalin</h1>
+                            <button class="star-btn on" data-action-click="toggleStar(this, event)" style="font-size:22px;">⭐</button>
+                        </div>
+                        <div style="display:flex; gap:6px; padding:0 18px 6px; flex-wrap:wrap;">
+                            <span class="badge badge-navy">Acil · Vazopressör</span>
+                            <span class="badge badge-alert">Yüksek Riskli İlaç</span>
+                        </div>
+                        <p style="margin:0 18px 6px; font-size:12.5px; color:var(--text-500);">Jenerik adı: Epinefrin</p>
+
+                        <div class="warning-banner critical">
+                            <span>⚠️</span>
+                            <p>Konsantrasyon karışıklığı ölümcül olabilir: 1:1.000 ile 1:10.000 formlarını uygulama öncesi mutlaka doğrulayın.</p>
+                        </div>
+
+                        <div class="segctl">
+                            <button class="active" data-action-click="showDrugTab('arrest', this)">Arrest</button>
+                            <button data-action-click="showDrugTab('anafilaksi', this)">Anafilaksi</button>
+                            <button data-action-click="showDrugTab('infuzyon', this)">İnfüzyon</button>
+                            <button data-action-click="showDrugTab('nebul', this)">Nebül</button>
+                        </div>
+
+                        <div class="drugtab-panel" id="drugtab-arrest" style="display:block;">
+                            <div class="dose-card">
+                                <div class="dc-label">Kardiyak Arrest Dozu</div>
+                                <div class="dc-value">0,01 mg/kg IV/IO</div>
+                                <div class="dc-sub">1:10.000 (0,1 mg/mL) · 0,1 mL/kg</div>
+                                <div class="dc-row"><div class="dc-item"><small>Maks Doz</small><strong>1 mg</strong></div><div class="dc-item"><small>Tekrar</small><strong>3–5 dk</strong></div><div class="dc-item"><small>Yol</small><strong>IV / IO</strong></div></div>
+                            </div>
+                        </div>
+                        <div class="drugtab-panel" id="drugtab-anafilaksi" style="display:none;">
+                            <div class="dose-card">
+                                <div class="dc-label">Anafilaksi Dozu</div>
+                                <div class="dc-value">0,01 mg/kg IM</div>
+                                <div class="dc-sub">1:1.000 (1 mg/mL) · uyluk anterolateral</div>
+                                <div class="dc-row"><div class="dc-item"><small>Maks Doz</small><strong>0,5 mg</strong></div><div class="dc-item"><small>Tekrar</small><strong>5–15 dk</strong></div><div class="dc-item"><small>Yol</small><strong>IM</strong></div></div>
+                            </div>
+                        </div>
+                        <div class="drugtab-panel" id="drugtab-infuzyon" style="display:none;">
+                            <div class="dose-card">
+                                <div class="dc-label">İnfüzyon Dozu</div>
+                                <div class="dc-value">0,1–1 mcg/kg/dk</div>
+                                <div class="dc-sub">Titre edilerek IV infüzyon</div>
+                                <div class="dc-row"><div class="dc-item"><small>Dilüsyon</small><strong>1 mg / 50 mL</strong></div><div class="dc-item"><small>Konsantrasyon</small><strong>20 mcg/mL</strong></div><div class="dc-item"><small>Yol</small><strong>Santral IV</strong></div></div>
+                            </div>
+                        </div>
+                        <div class="drugtab-panel" id="drugtab-nebul" style="display:none;">
+                            <div class="dose-card">
+                                <div class="dc-label">Nebül Dozu (Krup)</div>
+                                <div class="dc-value">0,5 mL/kg</div>
+                                <div class="dc-sub">1:1.000 solüsyon, nebül ile</div>
+                                <div class="dc-row"><div class="dc-item"><small>Maks Doz</small><strong>5 mL</strong></div><div class="dc-item"><small>Tekrar</small><strong>20 dk sonra</strong></div><div class="dc-item"><small>İzlem</small><strong>3–4 sa</strong></div></div>
+                            </div>
+                        </div>
+
+                        <div class="safety-note"><span>🛡️</span><p>Dozları hastanın klinik durumu, yaşı, kilosu, böbrek ve karaciğer fonksiyonlarına göre doğrulayın.</p></div>
+
+                        <div class="expandable open">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--navy-tint);">🎯</div><span class="exp-title">Endikasyonlar</span><span class="chev">›</span></div>
+                            <div class="exp-body">Kardiyopulmoner arrest, anafilaksi, dirençli septik/vazodilatatör şok ve krupta stridor yönetimi (nebül form) başlıca kullanım alanlarıdır.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--babyblue-tint);">💊</div><span class="exp-title">Dozlar</span><span class="chev">›</span></div>
+                            <div class="exp-body">Endikasyona göre doz ve konsantrasyon değişir; yukarıdaki sekmelerden ilgili kullanım alanını seçerek güncel dozu görüntüleyin. Tüm dozlar ideal/gerçek vücut ağırlığına göre hesaplanır.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--teal-tint);">🧪</div><span class="exp-title">Hazırlama ve Sulandırma</span><span class="chev">›</span></div>
+                            <div class="exp-body">1:10.000 formu doğrudan arrest dozunda kullanılır; 1:1.000 formu IM anafilaksi ve nebül uygulamalarında kullanılır. İki formu asla karıştırmayın.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--teal-tint);">💧</div><span class="exp-title">İnfüzyon Hazırlama</span><span class="chev">›</span></div>
+                            <div class="exp-body">Standart dilüsyon: 1 mg adrenalin + 50 mL %5 dekstroz veya SF (20 mcg/mL). Santral hat üzerinden, ayrı bir infüzyon pompasıyla uygulanması önerilir.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--green-tint);">✅</div><span class="exp-title">Uygulama</span><span class="chev">›</span></div>
+                            <div class="exp-body">IV/IO dozu hızlıca push olarak, ardından 5 mL SF flush ile uygulanır. IM doz otoenjektör veya enjektörle uyluk anterolateral bölgeye yapılır.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--amber-tint);">🩺</div><span class="exp-title">İzlem</span><span class="chev">›</span></div>
+                            <div class="exp-body">Sürekli EKG, kalp hızı, kan basıncı ve SpO2 monitörizasyonu gereklidir. İnfüzyon sırasında ekstravazasyon açısından IV hattı yakından izleyin.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--amber-tint);">⚠️</div><span class="exp-title">Yan Etkiler</span><span class="chev">›</span></div>
+                            <div class="exp-body">Taşikardi, hipertansiyon, aritmi, anksiyete, tremor; ekstravazasyonda doku nekrozu riski vardır.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--red-tint);">🚫</div><span class="exp-title">Klinik Uyarılar</span><span class="chev">›</span></div>
+                            <div class="exp-body">Yüksek riskli ilaç: uygulama öncesi bağımsız çift kontrol önerilir. Periferik infüzyonda ekstravazasyon riskine karşı yakın izlem gereklidir.</div>
+                        </div>
+                        <div class="expandable">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><span class="exp-title">Kaynaklar</span><span class="chev">›</span></div>
+                            <div class="exp-body">
+                                <div class="source-badge" style="margin-bottom:5px;">✅ PALS 2025, Nelson Pediatri 21. Baskı, Harriet Lane El Kitabı</div>
+                                <div class="source-badge">🕐 Son inceleme: Temmuz 2026 · Sürüm: Güncel</div>
+                            </div>
+                        </div>
+
+                        <div class="sticky-bottom">
+                            <button class="btn-primary" data-action-click="openSheet('sheet-adrenalin')">🧮 Dozu Hesapla</button>
+                        </div>
+                    </div>
+
+                    <!-- ============ HESAPLA ============ -->
+                    <div class="screen" id="screen-calc-hub">
+                        <div class="hero">
+                            <div class="hero-brand"><span class="emoji">🧮</span><div><h1>Hesaplama Araçları</h1></div></div>
+                            <div class="hero-sub">23 klinik hesaplayıcı</div>
+                            <div class="search-field"><span class="emoji">🔍</span><input type="text" id="calcSearchInput" placeholder="Hesaplama ara" data-action-input="renderCalcList()"></div>
+                        </div>
+                        <div class="calc-cat-title" id="calcPopularTitle">⭐ Popüler</div>
+                        <div class="calc-grid" id="calcPopularGrid"></div>
+                        <div class="calc-cat-title" id="calcAllTitle">📋 Tüm Hesaplamalar</div>
+                        <div class="calc-grid" id="calcAllGrid"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ HESAPLAMA SONUCU ============ -->
+                    <div class="screen" id="screen-calc-result">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('calc-hub')">←</button>
+                            <h1 style="font-size:16px;">💧 Holliday–Segar İdame Sıvısı</h1>
+                            <button class="star-btn on" data-action-click="toggleStar(this, event)" style="font-size:22px;">⭐</button>
+                        </div>
+                        <div class="weight-box">
+                            <label>Hastanın Kilosu</label>
+                            <div class="weight-input-row">
+                                <button class="stepper-btn" data-action-click="stepWeight('hsWeight', -0.5)">−</button>
+                                <input class="calc-input" type="number" id="hsWeight" value="16" step="0.1" data-action-input="calcHolliday()">
+                                <span class="weight-unit">kg</span>
+                                <button class="stepper-btn" data-action-click="stepWeight('hsWeight', 0.5)">+</button>
+                            </div>
+                        </div>
+                        <div class="weight-box" style="margin-top:10px;">
+                            <label>Klinik Ayarlama (opsiyonel)</label>
+                            <div class="chiprow" style="padding:0; margin:0 0 2px;">
+                                <div class="chip active" data-action-click="setHsAdjust(0, this)">Standart</div>
+                                <div class="chip" data-action-click="setHsAdjust(-25, this)">Kısıtlı (−%25)</div>
+                                <div class="chip" data-action-click="setHsAdjust(25, this)">Artırılmış (+%25)</div>
+                            </div>
+                            <label style="margin-top:10px;">Sıvı Tipi</label>
+                            <div class="chiprow" style="padding:0; margin:0;">
+                                <div class="chip active" data-action-click="toggleChip(this)">%5 Dekstroz + %0,45 NaCl</div>
+                                <div class="chip" data-action-click="toggleChip(this)">%5 Dekstroz + %0,9 NaCl</div>
+                                <div class="chip" data-action-click="toggleChip(this)">İzotonik SF</div>
+                            </div>
+                        </div>
+                        <div class="dose-card">
+                            <div class="dc-label">Günlük İdame</div>
+                            <div class="dc-value" id="hsDailyValue">1.600 mL/gün</div>
+                            <div class="dc-sub" id="hsHourlySub">Saatlik Hız: 67 mL/saat</div>
+                            <div class="dc-row"><div class="dc-item"><small>İlk 10 kg</small><strong id="hsStep1">1.000 mL</strong></div><div class="dc-item"><small>İkinci 10 kg</small><strong id="hsStep2">300 mL</strong></div><div class="dc-item"><small>Kalan Kilo</small><strong id="hsStep3">120 mL</strong></div></div>
+                        </div>
+                        <div class="section" style="padding-bottom:0;"><div class="section-head"><h2>Hesaplama Adımları</h2></div></div>
+                        <div class="expandable open" style="margin-top:0;">
+                            <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--navy-tint);">💊</div><span class="exp-title">Formül Detayı</span><span class="chev">›</span></div>
+                            <div class="exp-body" id="hsFormulaBody">İlk 10 kg için 100 mL/kg/gün, ikinci 10 kg için 50 mL/kg/gün, 20 kg üzerindeki her kg için 20 mL/kg/gün eklenir. Saatlik hız, günlük toplamın 24'e bölünmesiyle bulunur.</div>
+                        </div>
+                        <div class="warning-banner"><span>⚠️</span><p>Sonuç klinik durum, renal fonksiyon, kardiyak durum ve devam eden kayıplara göre yeniden değerlendirilmelidir.</p></div>
+                        <div class="section">
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                <button class="btn-ghost" data-action-click="showToast('Sonuç kopyalandı')">📋 Kopyala</button>
+                                <button class="btn-ghost" data-action-click="showToast('Nöbet Panosuna kaydedildi')">🔖 Panoya Kaydet</button>
+                                <button class="btn-ghost" data-action-click="showToast('Favorilere eklendi')">⭐ Favorilere Ekle</button>
+                                <button class="btn-ghost" data-action-click="resetHolliday()">🔄 Sıfırla</button>
+                            </div>
+                        </div>
+                        <div style="height:12px;"></div>
+                    </div>
+
+                    <!-- ============ ACİL ============ -->
+                    <div class="screen" id="screen-emergency-hub">
+                        <div class="hero" style="background:linear-gradient(135deg, var(--red) 0%, #B71C2F 100%);">
+                            <div class="hero-brand"><span class="emoji">🚨</span><div><h1>Acil Yaklaşımlar</h1></div></div>
+                            <div class="hero-sub">27 acil yaklaşım · kilo bazlı dozlar, hızlı rehberlik</div>
+                            <div class="search-field"><span class="emoji">🔍</span><input type="text" placeholder="Acil yaklaşım ara"></div>
+                        </div>
+                        <div class="emg-grid" id="emergencyGrid"></div>
+                        <div style="height:12px;"></div>
+                    </div>
+
+                    <!-- ============ ADIM ADIM ACİL ALGORİTMA ============ -->
+                    <div class="screen" id="screen-emergency-steps">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('emergency-hub')">←</button>
+                            <h1 style="font-size:16px;">🚨 Anafilaksi Algoritması</h1>
+                        </div>
+                        <div class="emg-hero" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                            <div><h2>ANAFİLAKSİ</h2><p id="stepProgressText">Adım 1 / 5</p></div>
+                            <span class="badge badge-soft">Kritik</span>
+                        </div>
+                        <div class="progressbar" style="margin-top:10px;"><div id="stepProgressBar" style="width:20%;"></div></div>
+                        <div class="weight-box">
+                            <label>Hastanın Kilosu</label>
+                            <div class="weight-input-row">
+                                <button class="stepper-btn" data-action-click="stepWeight('anaWeight', -0.5)">−</button>
+                                <input type="number" id="anaWeight" value="18" step="0.1" data-action-input="calcAnaDose()">
+                                <span class="weight-unit">kg</span>
+                                <button class="stepper-btn" data-action-click="stepWeight('anaWeight', 0.5)">+</button>
+                            </div>
+                        </div>
+                        <div class="dose-card">
+                            <div class="dc-label">Adrenalin IM Dozu</div>
+                            <div class="dc-value" id="anaDoseValue">0,18 mg</div>
+                            <div class="dc-sub" id="anaVolValue">1:1.000 · 0,18 mL · uyluk anterolateral</div>
+                            <div class="dc-row"><div class="dc-item"><small>Maks Doz</small><strong>0,5 mg</strong></div><div class="dc-item"><small>Tekrar</small><strong>5–15 dk</strong></div></div>
+                        </div>
+                        <div class="timer-box">
+                            <div><div class="timer-label">Kronometre</div><div class="timer-display" id="timerDisplay">00:00</div></div>
+                            <button class="timer-btn" id="timerBtn" data-action-click="toggleTimer()"><span id="timerIcon">▶️</span></button>
+                        </div>
+                        <div class="section" style="padding-bottom:0;"><div class="section-head"><h2>Adımlar</h2></div></div>
+                        <div class="step-card current" data-step="1">
+                            <div class="step-num-row"><div class="step-num">1</div><div class="step-title">Yardım çağır ve ABC değerlendirmesi yap</div></div>
+                            <p class="step-detail">Ekip desteği isteyin; hava yolu, solunum ve dolaşımı hızla değerlendirin.</p>
+                            <div class="step-tags"><span class="badge badge-navy">Sürekli izlem</span><span class="badge badge-alert">Yanıtsızsa KPR başlat</span></div>
+                        </div>
+                        <div class="step-card upcoming" data-step="2">
+                            <div class="step-num-row"><div class="step-num">2</div><div class="step-title">Adrenalin IM uygula</div></div>
+                            <p class="step-detail">0,01 mg/kg (1:1.000) uyluk anterolateral bölgeye IM olarak uygulayın.</p>
+                            <div class="step-tags"><span class="badge badge-alert">Maks 0,5 mg</span><span class="badge badge-amber">5–15 dk'da tekrarla</span></div>
+                        </div>
+                        <div class="step-card upcoming" data-step="3">
+                            <div class="step-num-row"><div class="step-num">3</div><div class="step-title">Oksijen ve monitörizasyon başla</div></div>
+                            <p class="step-detail">Yüksek akışlı oksijen verin; SpO2, EKG ve kan basıncını sürekli izleyin.</p>
+                            <div class="step-tags"><span class="badge badge-navy">Sürekli izlem</span></div>
+                        </div>
+                        <div class="step-card upcoming" data-step="4">
+                            <div class="step-num-row"><div class="step-num">4</div><div class="step-title">Gerekiyorsa sıvı bolusu uygula</div></div>
+                            <p class="step-detail">20 mL/kg izotonik kristaloid IV/IO, 5–10 dakikada uygulayın; gerekirse tekrarlayın.</p>
+                            <div class="step-tags"><span class="badge badge-babyblue">IV / IO</span><span class="badge badge-amber">Gerekirse tekrar</span></div>
+                        </div>
+                        <div class="step-card upcoming" data-step="5">
+                            <div class="step-num-row"><div class="step-num">5</div><div class="step-title">Yanıt yoksa dozu tekrar değerlendir</div></div>
+                            <p class="step-detail">Adrenalin infüzyonuna geçişi, ikinci basamak tedavileri ve yoğun bakım konsültasyonunu değerlendirin.</p>
+                            <div class="step-tags"><span class="badge badge-alert">Yanıtsız anafilakside eskale et</span></div>
+                        </div>
+                        <div class="step-actions-grid">
+                            <button class="btn-ghost" data-action-click="prevStep()">← Önceki Adım</button>
+                            <button class="btn-ghost" data-action-click="nextStep()">Sonraki Adım →</button>
+                            <button class="btn-ghost" data-action-click="toggleTimer()">⏱️ Kronometreyi Başlat</button>
+                            <button class="btn-ghost" data-action-click="toggleShowAll()">📋 Tüm Algoritmayı Gör</button>
+                        </div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ FAVORİLER ============ -->
+                    <div class="screen" id="screen-favorites">
+                        <div class="hero">
+                            <div class="hero-brand"><span class="emoji">⭐</span><div><h1>Favorilerim</h1></div></div>
+                            <div class="hero-sub">İlaç, hesaplama ve acil yaklaşım kayıtların</div>
+                        </div>
+                        <div class="chiprow" id="favTypeChips"></div>
+                        <div id="favListContainer" style="padding-top:6px;"></div>
+                    </div>
+
+                    <!-- ============ BÜYÜME EĞRİLERİ ============ -->
+                    <div class="screen" id="screen-growth">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('home')">←</button>
+                            <h1>📈 Büyüme Eğrileri</h1>
+                        </div>
+                        <div class="growth-inputs">
+                            <div class="chiprow" style="padding:0; margin-bottom:10px;">
+                                <div class="chip active" data-action-click="setGrowthSex('erkek', this)">Erkek</div>
+                                <div class="chip" data-action-click="setGrowthSex('kiz', this)">Kız</div>
+                            </div>
+                            <div class="chiprow" style="padding:0; margin-bottom:14px;">
+                                <div class="chip active" data-action-click="setGrowthMetric('boy', this)">Boy</div>
+                                <div class="chip" data-action-click="setGrowthMetric('kilo', this)">Kilo</div>
+                            </div>
+                            <div class="growth-input-grid">
+                                <div class="calc-input-card">
+                                    <label>Yaş (yıl)</label>
+                                    <input class="calc-input" type="number" id="growthAgeInput" value="7" min="0" max="20" step="0.1" data-action-input="renderGrowthScreen()">
+                                </div>
+                                <div class="calc-input-card">
+                                    <label id="growthMetricLabel">Boy (cm)</label>
+                                    <input class="calc-input" type="number" id="growthMetricInput" value="118" min="0" step="0.1" data-action-input="renderGrowthScreen()">
+                                </div>
+                            </div>
+                            <div class="calc-input-card">
+                                <label>Kilo (kg)</label>
+                                <input class="calc-input" type="number" id="growthWeightInput" value="23" min="0" step="0.1" data-action-input="renderGrowthScreen()">
+                            </div>
+                        </div>
+                        <div id="growthValidationBox" style="padding:12px 18px 0;"></div>
+                        <div id="growthSummaryBox" style="padding:14px 18px 0;"></div>
+                        <div id="growthChartContainer" style="padding:14px 18px 16px;"></div>
+                    </div>
+
+                    <!-- ============ AŞI TAKVİMİ ============ -->
+                    <div class="screen" id="screen-vaccines">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('home')">←</button>
+                            <h1>📅 Aşı Takvimi</h1>
+                        </div>
+                        <div class="search-field" style="margin:0 18px 10px;">
+                            <span class="emoji">🔍</span>
+                            <input id="vaccineSearchInput" type="text" placeholder="Aşı ara" data-action-input="renderVaccinationSchedule()">
+                        </div>
+                        <div class="chiprow" id="vaccineFilterChips" style="padding:0 18px;"></div>
+                        <div id="vaccineListContainer" style="padding:10px 18px 18px;"></div>
+                    </div>
+
+                    <!-- ============ MENÜ / DAHA FAZLA ============ -->
+                    <div class="screen" id="screen-more">
+                        <div class="hero">
+                            <div class="hero-brand"><span class="emoji">☰</span><div><h1>Daha Fazla</h1></div></div>
+                            <div class="hero-sub">Tüm klinik modüller ve ayarlar</div>
+                        </div>
+
+                        <div class="settings-group" style="margin-top:14px;">
+                            <h3>Klinik Modüller</h3>
+                            <div class="settings-card">
+                                <div class="more-list-item" data-action-click="goTo('newborn')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🍼</div><div class="ml-label">Yenidoğan</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('scores')"><div class="ebadge sm" style="background:var(--green-tint);">📊</div><div class="ml-label">Skorlar &amp; Lab</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('orders')"><div class="ebadge sm" style="background:var(--amber-tint);">📋</div><div class="ml-label">Order Şablonları</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="showToast('Zehirlenmeler modülü bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--purple-tint);">⚗️</div><div class="ml-label">Zehirlenmeler</div><span class="ml-tag">Yakında</span></div>
+                                <div class="more-list-item" data-action-click="showToast('Büyüme Eğrileri bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--pink-tint);">📈</div><div class="ml-label">Büyüme Eğrileri</div><span class="ml-tag">Yakında</span></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Servis / Poliklinik</h3>
+                            <div class="settings-card">
+                                <div class="more-list-item" data-action-click="goTo('diseases')"><div class="ebadge sm" style="background:var(--teal-tint);">🩺</div><div class="ml-label">Klinik Konular</div><span class="ml-chev">›</span></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Kişisel</h3>
+                            <div class="settings-card">
+                                <div class="more-list-item" data-action-click="goTo('recent')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🕐</div><div class="ml-label">Son Görüntülenenler</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="showToast('Kaynaklar listesi bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><div class="ml-label">Kaynaklar</div><span class="ml-tag">Yakında</span></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Uygulama</h3>
+                            <div class="settings-card">
+                                <div class="more-list-item" data-action-click="goTo('settings')"><div class="ebadge sm" style="background:var(--teal-tint);">⚙️</div><div class="ml-label">Ayarlar</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="showToast('PediAsist · v0.9 (Geliştirme)')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="ml-label">Uygulama Hakkında</div><span class="ml-chev">›</span></div>
+                            </div>
+                        </div>
+                        <p style="text-align:center; font-size:11.5px; color:var(--text-500); margin:16px 0 6px;">PediAsist · Arş. Gör. Dr. için geliştirilmektedir</p>
+                    </div>
+
+                    <!-- ============ AYARLAR ============ -->
+                    <div class="screen" id="screen-settings">
+                        <div class="subheader-back">
+                            <button class="backbtn" data-action-click="goBack('more')">←</button>
+                            <h1>⚙️ Ayarlar</h1>
+                        </div>
+                        <div class="offline-badge">✅ Çevrimdışı Kullanım: Aktif</div>
+
+                        <div class="settings-group">
+                            <h3>Görünüm</h3>
+                            <div class="settings-card">
+                                <div class="theme-toggle-group">
+                                    <div class="theme-opt active" id="themeOpt-light" data-action-click="setTheme('light')"><span class="emoji">☀️</span><span>Açık Tema</span></div>
+                                    <div class="theme-opt" id="themeOpt-dark" data-action-click="setTheme('dark')"><span class="emoji">🌙</span><span>Koyu Tema</span></div>
+                                    <div class="theme-opt" id="themeOpt-system" data-action-click="setTheme('system')"><span class="emoji">🖥️</span><span>Sistem</span></div>
+                                </div>
+                                <div class="settings-row" data-action-click="showToast('Yazı boyutu: Orta seçildi')"><div class="ebadge sm" style="background:var(--navy-tint);">🔤</div><div class="sr-label">Yazı Boyutu</div><div class="sr-value">Orta</div></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Klinik Tercihler</h3>
+                            <div class="settings-card">
+                                <div class="settings-row" data-action-click="showToast('Hızlı Araçlar düzenleme modu açıldı')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🧩</div><div class="sr-label">Ana Sayfa Hızlı Araçlarını Düzenle</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="showToast('Varsayılan klinik birim: Çocuk Acil')"><div class="ebadge sm" style="background:var(--red-tint);">🏥</div><div class="sr-label">Varsayılan Klinik Birim</div><div class="sr-value">Çocuk Acil</div></div>
+                                <div class="settings-row" data-action-click="showToast('Hesaplama ondalık ayarı: 2 basamak')"><div class="ebadge sm" style="background:var(--teal-tint);">🔢</div><div class="sr-label">Hesaplama Ondalık Ayarı</div><div class="sr-value">2 basamak</div></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Bildirimler ve Veri</h3>
+                            <div class="settings-card">
+                                <div class="settings-row"><div class="ebadge sm" style="background:var(--amber-tint);">🔔</div><div class="sr-label">Bildirimler</div><div class="switch on" data-action-click="this.classList.toggle('on')"><div class="knob"></div></div></div>
+                                <div class="settings-row" data-action-click="showToast('Veriler yedeklendi')"><div class="ebadge sm" style="background:var(--green-tint);">☁️</div><div class="sr-label">Verileri Yedekle</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="showToast('Bu işlem geri alınamaz — onay adımı burada gösterilecek')"><div class="ebadge sm" style="background:var(--red-tint);">🗑️</div><div class="sr-label" style="color:var(--red-text);">Yerel Verileri Temizle</div><span class="sr-chev">›</span></div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Kaynak ve Gizlilik</h3>
+                            <div class="settings-card">
+                                <div class="settings-row"><div class="ebadge sm" style="background:var(--navy-tint);">🕐</div><div class="sr-label">Kaynak Güncelleme Tarihi</div><div class="sr-value">Temmuz 2026</div></div>
+                                <div class="settings-row" data-action-click="showToast('Gizlilik politikası')"><div class="ebadge sm" style="background:var(--teal-tint);">🛡️</div><div class="sr-label">Gizlilik</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="showToast('PediAsist · v0.9 (Geliştirme)')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="sr-label">Uygulama Hakkında</div><span class="sr-chev">›</span></div>
+                            </div>
+                        </div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ YENİDOĞAN ============ -->
+                    <div class="screen" id="screen-newborn">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🍼 Yenidoğan</h1></div>
+                        <div id="newbornListContainer" style="padding-top:6px;"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ SKORLAMALAR ============ -->
+                    <div class="screen" id="screen-scores">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>📊 Skorlar &amp; Lab</h1></div>
+                        <div id="scoreListContainer" style="padding-top:6px;"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ ORDER ŞABLONLARI ============ -->
+                    <div class="screen" id="screen-orders">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>📋 Order Şablonları</h1></div>
+                        <div class="warning-banner"><span>⚠️</span><p>Order şablonları eğitim ve tasarım amaçlıdır; kullanmadan önce hastaya özgü klinik durum ve kurum protokolüyle doğrulayın.</p></div>
+                        <div id="orderListContainer" style="padding-top:6px;"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ SERVİS / POLİKLİNİK ============ -->
+                    <div class="screen" id="screen-diseases">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🩺 Klinik Konular</h1></div>
+                        <div id="diseaseListContainer" style="padding-top:6px;"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ SON GÖRÜNTÜLENENLER ============ -->
+                    <div class="screen" id="screen-recent">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🕐 Son Görüntülenenler</h1></div>
+                        <div id="recentListContainer" style="padding-top:6px;"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- SCREENS_MARKER -->
+                </div>
+                <div class="bottomnav">
+                    <button class="navitem active" data-nav="home" data-action-click="goTo('home')">
+                        <span class="nav-pill emoji">🏠</span><span class="lbl">Ana Sayfa</span>
+                    </button>
+                    <button class="navitem" data-nav="drugs" data-action-click="goTo('drugs')">
+                        <span class="nav-pill emoji">💊</span><span class="lbl">İlaçlar</span>
+                    </button>
+                    <button class="navitem emergency-nav" data-nav="emergency-hub" data-action-click="goTo('emergency-hub')">
+                        <span class="nav-pill emoji">🚨</span><span class="lbl">Acil</span>
+                    </button>
+                    <button class="navitem" data-nav="calc-hub" data-action-click="goTo('calc-hub')">
+                        <span class="nav-pill emoji">🧮</span><span class="lbl">Hesapla</span>
+                    </button>
+                    <button class="navitem" data-nav="favorites" data-action-click="goTo('favorites')">
+                        <span class="nav-pill emoji">⭐</span><span class="lbl">Favori</span>
+                    </button>
+                    <button class="navitem" data-nav="more" data-action-click="goTo('more')">
+                        <span class="nav-pill emoji">☰</span><span class="lbl">Menü</span>
+                    </button>
+                </div>
+                <div class="sheet-scrim" id="sheetScrim" data-action-click="closeSheet()"></div>
+                <!-- BOTTOM_SHEETS_MARKER -->
+                <div class="bottom-sheet" id="sheet-adrenalin">
+                    <div class="sheet-handle"></div>
+                    <div class="sheet-title">🧮 Doz Hesaplama · Adrenalin</div>
+                    <div class="sheet-sub">Seçili endikasyon: <b id="sheetTabLabel">Arrest</b></div>
+                    <label style="font-size:12.5px; font-weight:700; color:var(--text-700); display:block; margin-bottom:8px;">Hastanın Kilosu</label>
+                    <div class="weight-input-row">
+                        <button class="stepper-btn" data-action-click="stepWeight('adrWeight', -0.5)">−</button>
+                        <input type="number" id="adrWeight" value="12" step="0.1" data-action-input="calcAdrenalinDose()">
+                        <span class="weight-unit">kg</span>
+                        <button class="stepper-btn" data-action-click="stepWeight('adrWeight', 0.5)">+</button>
+                    </div>
+                    <div class="dose-card" style="margin:16px 0 0;">
+                        <div class="dc-label">Hesaplanan Doz</div>
+                        <div class="dc-value" id="adrDoseValue">0,12 mg</div>
+                        <div class="dc-sub" id="adrConcValue">1:10.000 (0,1 mg/mL)</div>
+                        <div class="dc-row"><div class="dc-item"><small>Uygulanacak Hacim</small><strong id="adrVolValue">1,2 mL</strong></div><div class="dc-item"><small>Yol</small><strong id="adrRouteValue">IV/IO</strong></div></div>
+                    </div>
+                    <div class="warning-banner" id="adrMaxWarning" style="display:none;"><span>⚠️</span><p>Hesaplanan doz maksimum önerilen dozu aşıyor. Maksimum doza göre uygulama yapılması gerektiğini unutmayın.</p></div>
+                    <div class="expandable" style="margin:14px 0 0;">
+                        <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><span class="exp-title">Hesaplama Formülü</span><span class="chev">›</span></div>
+                        <div class="exp-body" id="adrFormulaText">Doz (mg) = Kilo (kg) × 0,01 mg/kg, maksimum 1 mg ile sınırlıdır. Hacim (mL) = Doz (mg) ÷ 0,1 mg/mL.</div>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:16px;">
+                        <button class="btn-ghost" style="flex:1;" data-action-click="showToast('Sonuç kopyalandı')">📋 Kopyala</button>
+                        <button class="btn-ghost" style="flex:1;" data-action-click="showToast('Nöbet Panosuna eklendi')">🔖 Panoya Ekle</button>
+                    </div>
+                    <button class="btn-primary" style="margin-top:10px;" data-action-click="closeSheet()">Tamam</button>
+                </div>
+
+                <div class="detail-modal" id="detailModal">
+                    <div class="dm-header">
+                        <button class="backbtn" data-action-click="closeDetailModal()">←</button>
+                        <div class="dm-title" id="dmTitle"></div>
+                        <button class="dm-star" id="dmStar" data-action-click="handleModalFavClick(event)"></button>
+                    </div>
+                    <div class="dm-body" id="dmBody"></div>
+                </div>
+                <div class="toast" id="toast">
+                    <span>✅</span><span id="toastMsg">Kaydedildi</span>
+                </div>
+            </div>
+        </div>
+        <button class="theme-fab" id="themeFab" type="button" aria-label="Açık veya koyu temaya geç" data-action-click="quickToggleTheme()">☀️</button>
+    </div>
+</div>
+
+    <script src="./js/data/constants.js"></script>
+    <script src="./js/data/growth.js"></script>
+    <script src="./js/data/vaccines.js"></script>
+    <script src="./js/data/categories.js"></script>
+    <script src="./js/data/drugs.js"></script>
+    <script src="./js/data/calculators.js"></script>
+    <script src="./js/data/emergencies.js"></script>
+    <script src="./js/data/diseases.js"></script>
+    <script src="./js/core/storage.js"></script>
+    <script src="./js/core/state.js"></script>
+    <script src="./js/core/theme.js"></script>
+    <script src="./js/core/router.js"></script>
+    <script src="./js/core/errorHandler.js"></script>
+    <script src="./js/core/eventDelegation.js"></script>
+    <script src="./js/components/EmptyState.js"></script>
+    <script src="./js/components/DrugCard.js"></script>
+    <script src="./js/components/CalculatorCard.js"></script>
+    <script src="./js/components/EmergencyCard.js"></script>
+    <script src="./js/components/modal.js"></script>
+    <script src="./js/calculators/calculatorEngine.js"></script>
+    <script src="./js/screens/drugs.js"></script>
+    <script src="./js/screens/search.js"></script>
+    <script src="./js/screens/emergency.js"></script>
+    <script src="./js/screens/library.js"></script>
+    <script src="./js/screens/favorites.js"></script>
+    <script src="./js/screens/growth.js"></script>
+    <script src="./js/screens/calculators.js"></script>
+    <script src="./js/runtime/appRuntime.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

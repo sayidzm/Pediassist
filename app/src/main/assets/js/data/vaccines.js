@@ -1,0 +1,22 @@
+    const VACCINE_SCHEDULE = [
+      {id:'hepatitis-b', name:'Hepatit B', period:'newborn', when:'Doğum / 1-2 ay / 6-18 ay', dose:'0,5 mL IM', details:'Doğumda ilk doz, ardından 1-2. ay ve 6-18. ayda tamamlanır.', color:'navy', icon:'💉', done:false},
+      {id:'bcg', name:'BCG', period:'newborn', when:'Doğum / 0-1 ay', dose:'Tek doz ID / derial', details:'Yüksek riskli bölgelerde ve riskli bebeklerde uygulanır.', color:'green', icon:'🛡️', done:false},
+      {id:'dtap-1', name:'DaBT 1', period:'infant', when:'2. ay', dose:'0,5 mL IM', details:'Difteri, tetanos ve boğmaca aşısı. 3 doz temel serisi.', color:'blue', icon:'💉', done:false},
+      {id:'dtap-2', name:'DaBT 2', period:'infant', when:'4. ay', dose:'0,5 mL IM', details:'3 dozluk temel serinin ikinci uygulaması.', color:'blue', icon:'💉', done:false},
+      {id:'dtap-3', name:'DaBT 3', period:'infant', when:'6. ay', dose:'0,5 mL IM', details:'Temel serinin üçüncü dozu.', color:'blue', icon:'💉', done:false},
+      {id:'hib-1', name:'Hib', period:'infant', when:'2. ay', dose:'0,5 mL IM', details:'Kronik bakteriyel menenjite karşı koruyucu aşı.', color:'purple', icon:'🧬', done:false},
+      {id:'hib-2', name:'Hib tamamlayıcı', period:'infant', when:'4. ay', dose:'0,5 mL IM', details:'Gerekirse seriye ek doz olarak tamamlanır.', color:'purple', icon:'🧬', done:false},
+      {id:'ipv-1', name:'IPV 1', period:'infant', when:'2. ay', dose:'0,5 mL IM / SC', details:'Polio aşısı temel serisinin ilk dozu.', color:'amber', icon:'💊', done:false},
+      {id:'ipv-2', name:'IPV 2', period:'infant', when:'4. ay', dose:'0,5 mL IM / SC', details:'İkinci doz şemaya göre uygulanır.', color:'amber', icon:'💊', done:false},
+      {id:'mmr-1', name:'MMR 1', period:'toddler', when:'12-15 ay', dose:'0,5 mL SC', details:'Kızamık, kabakulak ve kızamıkçık aşısı.', color:'green', icon:'🧪', done:false},
+      {id:'mmr-2', name:'MMR 2', period:'school', when:'4-6 yaş', dose:'0,5 mL SC', details:'Hatırlatma dozu. Okula giriş döneminde önemli.', color:'green', icon:'🧪', done:false},
+      {id:'varicella-1', name:'Varisella 1', period:'toddler', when:'12-15 ay', dose:'0,5 mL SC', details:'Su çiçeği için birincil doz.', color:'pink', icon:'🩺', done:false},
+      {id:'varicella-2', name:'Varisella 2', period:'school', when:'4-6 yaş', dose:'0,5 mL SC', details:'Hatırlatma ve koruyucu tamamlama dozu.', color:'pink', icon:'🩺', done:false},
+      {id:'hepatitis-a-1', name:'Hepatit A 1', period:'toddler', when:'12-23 ay', dose:'0,5 mL IM', details:'İkinci doz 6 ay sonra tekrar edilir.', color:'orange', icon:'💧', done:false},
+      {id:'hepatitis-a-2', name:'Hepatit A 2', period:'toddler', when:'18-24 ay', dose:'0,5 mL IM', details:'İlk doz sonrası 6 ay arayla yapılır.', color:'orange', icon:'💧', done:false},
+      {id:'tdap', name:'Tdap', period:'teen', when:'11-12 yaş', dose:'0,5 mL IM', details:'Boğmaca, tetanos ve difteri hatırlatma dozu.', color:'purple', icon:'🛡️', done:false},
+      {id:'hpv-1', name:'HPV 1', period:'teen', when:'11-12 yaş', dose:'0,5 mL IM', details:'3 doz serisinin ilk dozu.', color:'teal', icon:'💉', done:false},
+      {id:'hpv-2', name:'HPV 2', period:'teen', when:'6-12 ay sonra', dose:'0,5 mL IM', details:'İkinci doz, 6-12 ay arayla uygulanır.', color:'teal', icon:'💉', done:false},
+      {id:'hpv-3', name:'HPV 3', period:'teen', when:'6 ay sonra', dose:'0,5 mL IM', details:'Serinin üçüncü ve tamamlayıcı dozu.', color:'teal', icon:'💉', done:false},
+      {id:'meningokok', name:'Meningokok', period:'teen', when:'11-12 yaş', dose:'0,5 mL IM', details:'İlk doz, ardından 1-2 doz tamamlayıcı kullanılabilir.', color:'red', icon:'🚨', done:false}
+    ];
