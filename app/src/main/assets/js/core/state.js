@@ -1,12 +1,16 @@
 var PediAsistState = (function () {
+  var PERSISTED_KEYS = ['favorites', 'recentItems', 'theme'];
+  function readPersisted(key, fallback) {
+    return typeof PediAsistStorage !== 'undefined' ? PediAsistStorage.get('state.' + key, fallback) : fallback;
+  }
   var values = {
     currentScreen: 'home',
     previousScreen: null,
     history: ['home'],
-    favorites: [{ type: 'drug', id: 'adrenalin', name: 'Adrenalin (Epinefrin)', ts: Date.now() }],
-    recentItems: [],
+    favorites: readPersisted('favorites', []),
+    recentItems: readPersisted('recentItems', []),
     searchQuery: '',
-    theme: 'light'
+    theme: readPersisted('theme', 'light')
   };
 
   function get(key) {
@@ -15,6 +19,9 @@ var PediAsistState = (function () {
 
   function set(key, value) {
     values[key] = value;
+    if (PERSISTED_KEYS.indexOf(key) !== -1 && typeof PediAsistStorage !== 'undefined') {
+      PediAsistStorage.set('state.' + key, value);
+    }
     return value;
   }
 

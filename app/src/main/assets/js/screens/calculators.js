@@ -3,6 +3,8 @@
     function renderCalcHub(){
       const pop = document.getElementById('calcPopularGrid');
       const all = document.getElementById('calcAllGrid');
+      const count = document.getElementById('calcCountSub');
+      if(count) count.textContent = CALCULATORS.length + ' klinik hesaplayıcı';
       if(!pop || !all) return;
       pop.innerHTML = CALCULATORS.filter(c=>c.popular).map(c=>calcCardHTML(c)).join('');
       all.innerHTML = CALCULATORS.map(c=>calcCardHTML(c)).join('');
@@ -14,6 +16,8 @@
       const all = document.getElementById('calcAllGrid');
       const popTitle = document.getElementById('calcPopularTitle');
       const allTitle = document.getElementById('calcAllTitle');
+      const count = document.getElementById('calcCountSub');
+      if(count) count.textContent = CALCULATORS.length + ' klinik hesaplayıcı';
       
       if(!pop || !all) return;
       

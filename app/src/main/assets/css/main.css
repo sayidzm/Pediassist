@@ -3,6 +3,7 @@
            ============================================================ */
         :root{
           --font: 'Roboto', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+          --user-font-scale: 1;
 
           --bg: #F1F4F7;
           --surface: #FFFFFF;

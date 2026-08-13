@@ -1,24 +1,5 @@
 /* Phase 6: drugs screen logic. */
 
-    function renderDrugCatChipsLegacy(){
-      const wrap = document.getElementById('drugCatChips');
-      if(!wrap) return;
-      if(!isKnownDrugCategory(currentDrugCat)) currentDrugCat = 'all';
-      let html = `<div class="chip ${currentDrugCat==='all'?'active':''}" data-filter="all" data-action-click="setDrugCat('all',this)">Tümü · ${getDrugCategoryCount('all')}</div>`;
-      CATEGORIES.forEach(c=>{
-        const count = getDrugCategoryCount(c.id);
-        html += `<div class="chip ${currentDrugCat===c.id?'active':''}" data-filter="${c.id}" data-action-click="setDrugCat('${c.id}',this)">${ie(c.icon)} ${escapeHtml(c.name)} · ${count}</div>`;
-      });
-      wrap.innerHTML = html;
-    }
-
-    function setDrugCatLegacy(catId, el){
-      currentDrugCat = isKnownDrugCategory(catId) ? catId : 'all';
-      const chips = document.getElementById('drugCatChips');
-      if(chips){ chips.querySelectorAll('.chip').forEach(chip=>chip.classList.toggle('active', chip.dataset.filter===currentDrugCat)); }
-      renderDrugList();
-    }
-
     // Compact category selector. Category data and filtering remain centralised in CATEGORIES.
     function renderDrugCatChips(){
       const wrap = document.getElementById('drugCatChips');
@@ -130,7 +111,7 @@
         ${d.safetyNote ? `<div class="info-box c-orange" style="margin:10px 18px 0;"><b>🛡️ Pediatrik Güvenlik Notu</b>${fmt(d.safetyNote)}</div>` : ''}
         ${d.clinicalTip ? `<div class="info-box c-turquoise" style="margin:10px 18px 0;"><b>💡 Klinik İpucu</b>${fmt(d.clinicalTip)}</div>` : ''}
         ${d.nurseOrder ? `<div class="dfield"><div class="dlabel">Hemşire Order Örneği</div><div class="order-box">${fmt(d.nurseOrder)}</div></div>` : ''}
-        <div class="dsource">Kaynak / Son Güncelleme: ${escapeHtml(d.source||'')}</div>
+        <div class="dsource">Kaynak / Son Güncelleme: ${drugSourceHTML(d.source)}</div>
       `;
     }
 

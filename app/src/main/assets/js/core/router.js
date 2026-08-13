@@ -36,6 +36,7 @@ function goTo(id, options) {
   if (select) select.value = id;
 
   if (id === 'drugs') { renderDrugCatChips(); renderDrugList(); }
+  if (id === 'home' && typeof renderHomeCollections === 'function') renderHomeCollections();
   if (id === 'search') renderGlobalSearch();
   if (id === 'calc-hub') {
     var calcSearchInput = document.getElementById('calcSearchInput');
@@ -50,7 +51,10 @@ function goTo(id, options) {
   if (id === 'scores') renderScoreList();
   if (id === 'orders') renderOrderList();
   if (id === 'diseases') renderDiseaseList();
+  if (id === 'resources') renderResources();
   if (id === 'recent') renderRecent();
+  if (id === 'settings' && typeof PediAsistPreferences !== 'undefined') PediAsistPreferences.renderSettingsPreferences();
+  if (id === 'quick-tools-settings' && typeof renderQuickToolsEditor === 'function') renderQuickToolsEditor();
   return true;
 }
 

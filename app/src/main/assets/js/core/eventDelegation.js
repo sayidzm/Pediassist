@@ -51,8 +51,47 @@ var PediAsistEvents = (function () {
     });
   }
 
+  function prepareInteractiveElement(element) {
+    if (!element || element.matches('button, a, input, select, textarea')) return;
+    if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '0');
+    // Do not add a button role to a clickable wrapper which already contains a
+    // real control (for example a favourite button). Nested buttons are invalid
+    // semantics, but the card still remains keyboard-operable.
+    if (!element.querySelector('button, a, input, select, textarea') && !element.hasAttribute('role')) {
+      element.setAttribute('role', 'button');
+    }
+  }
+
+  function prepareInteractiveElements(root) {
+    if (!root || root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1 && root.matches('[data-action-click]')) prepareInteractiveElement(root);
+    root.querySelectorAll('[data-action-click]').forEach(prepareInteractiveElement);
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var element = event.target.closest('[data-action-click]');
+    if (!element || event.target !== element || element.matches('button, a, input, select, textarea')) return;
+    event.preventDefault();
+    run(element.getAttribute('data-action-click'), element, event);
+  });
+
+  function initialiseAccessibility() {
+    prepareInteractiveElements(document);
+    if (!document.body || !window.MutationObserver) return;
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (node.nodeType === 1) prepareInteractiveElements(node);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   bind('click');
   bind('input');
   bind('change');
-  return { run: run };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialiseAccessibility);
+  else initialiseAccessibility();
+  return { run: run, prepareInteractiveElements: prepareInteractiveElements };
 }());

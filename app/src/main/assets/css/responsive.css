@@ -6,7 +6,7 @@
   .screens { min-height:0; }
   .screen { top:0; }
 
-  #screen-home .hero { padding:var(--space-4); }
+  #screen-home .hero { padding:calc(var(--space-4) + env(safe-area-inset-top)) var(--space-4) var(--space-4); }
   #screen-home .hero-brand { min-height:36px; }
   #screen-home .search-field { margin:var(--space-3) 0 0; padding:var(--space-3); border-radius:var(--r-md); }
   #screen-home .offline-badge { margin:var(--space-4); padding:var(--space-3); line-height:1.35; }
@@ -45,7 +45,11 @@
 
 /* Shared narrow-screen layout safeguards for every non-home screen. */
 @media (max-width: 480px) {
-  .subheader-back { gap:var(--space-3); padding:var(--space-3) var(--space-4) var(--space-2); }
+  .subheader-back { gap:var(--space-3); padding:calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-2); }
+  .module-header { min-height:76px; padding:calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-3); }
+  .module-header h1 { font-size:16px; }
+  .module-header p { font-size:11px; }
+  .module-list { padding:var(--space-3) 0 calc(18px + env(safe-area-inset-bottom)); }
   .subheader-back h1,
   .detail-modal .dm-title,
   .topic-row .tr-title,

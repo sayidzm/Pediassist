@@ -24,6 +24,15 @@ class MainActivity : AppCompatActivity() {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript(
                     """(function () {
+                        var detailModal = document.getElementById('detailModal');
+                        if (detailModal && detailModal.classList.contains('show') && typeof closeDetailModal === 'function') {
+                            closeDetailModal();
+                            return 'handled';
+                        }
+                        if (document.querySelector('.bottom-sheet.show') && typeof closeSheet === 'function') {
+                            closeSheet();
+                            return 'handled';
+                        }
                         if (window.PediAsistState && PediAsistState.get('currentScreen') !== 'home' && typeof goBack === 'function') {
                             goBack('home');
                             return 'handled';

@@ -3,7 +3,13 @@
     function renderEmergencyGrid(){
       const grid = document.getElementById('emergencyGrid');
       if(!grid) return;
-      grid.innerHTML = EMERGENCY_TOPICS.map(t=>emergencyTileHTML(t)).join('');
+      const input = document.getElementById('emergencySearchInput');
+      const query = normalizeText(input ? input.value : '');
+      const topics = query ? EMERGENCY_TOPICS.filter(topic => {
+        const searchable = [topic.name, topic.whenICU].concat(topic.quick || [], topic.first || [], topic.redFlags || []).join(' ');
+        return normalizeText(searchable).includes(query);
+      }) : EMERGENCY_TOPICS;
+      grid.innerHTML = topics.length ? topics.map(t=>emergencyTileHTML(t)).join('') : emptyStateHTML('🔍','Sonuç bulunamadı','Farklı bir acil yaklaşım terimi deneyin.');
     }
 
     function openEmergencyDetail(id){

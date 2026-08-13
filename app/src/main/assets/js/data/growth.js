@@ -1,3 +1,12 @@
+    const GROWTH_REFERENCE = {
+      clinicalValidation: 'pending',
+      notice: 'Yerel eğri noktaları WHO tablolarıyla klinik olarak henüz birebir doğrulanmamıştır; sonuç klinik karar için kullanılmamalıdır.',
+      references: [
+        'WHO Child Growth Standards, 0-5 years (2006)',
+        'WHO Growth Reference, 5-19 years (2007)'
+      ]
+    };
+
     const GROWTH_CURVES = {
       erkek: {
         boy: {

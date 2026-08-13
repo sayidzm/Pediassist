@@ -32,56 +32,35 @@
                             </div>
                         </div>
 
-                        <div class="offline-badge">✅ Çevrimdışı kullanıma hazır · Kaynaklar güncel (Tem 2026)</div>
+                        <div class="offline-badge">✅ Çevrimdışı kullanıma hazır · <span id="homeClinicUnit">Çocuk Acil</span></div>
 
                         <div class="section"><div class="section-head"><h2>Hızlı Araçlar</h2></div></div>
-                        <div class="hscroll">
-                            <div class="quick-tool" data-action-click="openCalcDetail('weight-dose')"><div class="ebadge md" style="background:var(--teal-tint);">💊</div><span>Doz Hesapla</span></div>
-                            <div class="quick-tool" data-action-click="openCalcDetail('holliday-segar')"><div class="ebadge md" style="background:var(--babyblue-tint);">💧</div><span>İdame Sıvısı</span></div>
-                            <div class="quick-tool" data-action-click="goTo('growth')"><div class="ebadge md" style="background:var(--purple-tint);">📈</div><span>Büyüme Eğrisi</span></div>
-                            <div class="quick-tool" data-action-click="goTo('vaccines')"><div class="ebadge md" style="background:var(--green-tint);">📅</div><span>Aşı Takvimi</span></div>
-                            <div class="quick-tool" data-action-click="openCalcDetail('gir')"><div class="ebadge md" style="background:var(--babyblue-tint);">🍼</div><span>GIR Hesapla</span></div>
-                            <div class="quick-tool" data-action-click="openCalcDetail('corrected-sodium')"><div class="ebadge md" style="background:var(--amber-tint);">🧂</div><span>Düzeltilmiş Sodyum</span></div>
-                            <div class="quick-tool" data-action-click="openCalcDetail('bsa')"><div class="ebadge md" style="background:var(--pink-tint);">📏</div><span>Vücut Yüzey Alanı</span></div>
-                            <div class="quick-tool" data-action-click="openCalcDetail('schwartz-gfr')"><div class="ebadge md" style="background:var(--teal-tint);">🩺</div><span>GFR Hesapla</span></div>
+                        <div class="hscroll" id="homeQuickTools">
+                            <div class="quick-tool" data-quick-tool-id="weight-dose" data-action-click="openCalcDetail('weight-dose')"><div class="ebadge md" style="background:var(--teal-tint);">💊</div><span>Doz Hesapla</span></div>
+                            <div class="quick-tool" data-quick-tool-id="holliday-segar" data-action-click="openCalcDetail('holliday-segar')"><div class="ebadge md" style="background:var(--babyblue-tint);">💧</div><span>İdame Sıvısı</span></div>
+                            <div class="quick-tool" data-quick-tool-id="growth" data-action-click="goTo('growth')"><div class="ebadge md" style="background:var(--purple-tint);">📈</div><span>Büyüme Eğrisi</span></div>
+                            <div class="quick-tool" data-quick-tool-id="vaccines" data-action-click="goTo('vaccines')"><div class="ebadge md" style="background:var(--green-tint);">📅</div><span>Aşı Takvimi</span></div>
+                            <div class="quick-tool" data-quick-tool-id="gir" data-action-click="openCalcDetail('gir')"><div class="ebadge md" style="background:var(--babyblue-tint);">🍼</div><span>GIR Hesapla</span></div>
+                            <div class="quick-tool" data-quick-tool-id="corrected-sodium" data-action-click="openCalcDetail('corrected-sodium')"><div class="ebadge md" style="background:var(--amber-tint);">🧂</div><span>Düzeltilmiş Sodyum</span></div>
+                            <div class="quick-tool" data-quick-tool-id="bsa" data-action-click="openCalcDetail('bsa')"><div class="ebadge md" style="background:var(--pink-tint);">📏</div><span>Vücut Yüzey Alanı</span></div>
+                            <div class="quick-tool" data-quick-tool-id="schwartz-gfr" data-action-click="openCalcDetail('schwartz-gfr')"><div class="ebadge md" style="background:var(--teal-tint);">🩺</div><span>GFR Hesapla</span></div>
                         </div>
 
                         <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Acil Erişim</h2></div></div>
                         <div class="hscroll">
-                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🫀</div><span>Kardiyopulmoner Arrest</span></div>
-                            <div class="emergency-card" data-action-click="goTo('emergency-steps')"><div class="ebadge lg" style="background:var(--red-tint);">🚨</div><span>Anafilaksi</span></div>
-                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🧠</div><span>Status Epileptikus</span></div>
-                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🦠</div><span>Septik Şok</span></div>
-                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🩸</div><span>DKA</span></div>
-                            <div class="emergency-card" data-action-click="goTo('emergency-hub')"><div class="ebadge lg" style="background:var(--red-tint);">🌬️</div><span>Astım Atağı</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('cpr')"><div class="ebadge lg" style="background:var(--red-tint);">🫀</div><span>Kardiyopulmoner Arrest</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('anaphylaxis')"><div class="ebadge lg" style="background:var(--red-tint);">🚨</div><span>Anafilaksi</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('seizure')"><div class="ebadge lg" style="background:var(--red-tint);">🧠</div><span>Status Epileptikus</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('sepsis-emerg')"><div class="ebadge lg" style="background:var(--red-tint);">🦠</div><span>Septik Şok</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('dka-emerg')"><div class="ebadge lg" style="background:var(--red-tint);">🩸</div><span>DKA</span></div>
+                            <div class="emergency-card" data-action-click="openEmergencyDetail('asthma')"><div class="ebadge lg" style="background:var(--red-tint);">🌬️</div><span>Astım Atağı</span></div>
                         </div>
 
                         <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Favorilerim</h2><a data-action-click="goTo('favorites')">Tümü</a></div></div>
-                        <div class="hscroll">
-                            <div class="fav-item" data-action-click="goTo('drug-detail')">
-                                <div class="fi-top"><div class="ebadge sm" style="background:var(--red-tint);">💉</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
-                                <div class="fi-name">Adrenalin</div><div class="fi-type">İlaç</div>
-                            </div>
-                            <div class="fav-item" data-action-click="showToast('Midazolam detay sayfası bir sonraki sürümde')">
-                                <div class="fi-top"><div class="ebadge sm" style="background:var(--babyblue-tint);">💊</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
-                                <div class="fi-name">Midazolam</div><div class="fi-type">İlaç</div>
-                            </div>
-                            <div class="fav-item" data-action-click="goTo('calc-result')">
-                                <div class="fi-top"><div class="ebadge sm" style="background:var(--teal-tint);">💧</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
-                                <div class="fi-name">Holliday–Segar</div><div class="fi-type">Hesaplama</div>
-                            </div>
-                            <div class="fav-item" data-action-click="showToast('DKA protokol sayfası bir sonraki sürümde')">
-                                <div class="fi-top"><div class="ebadge sm" style="background:var(--red-tint);">🩸</div><button class="star-btn on" data-action-click="toggleStar(this, event)">⭐</button></div>
-                                <div class="fi-name">DKA Tedavisi</div><div class="fi-type">Acil Algoritma</div>
-                            </div>
-                        </div>
+                        <div class="hscroll" id="homeFavorites"></div>
 
                         <div class="section" style="padding-top:6px;"><div class="section-head"><h2>Son Görüntülenenler</h2></div></div>
-                        <div class="hscroll">
-                            <div class="recent-item" data-action-click="goTo('drugs')"><div class="ebadge sm" style="background:var(--navy-tint);">💊</div><div class="fi-name" style="margin-top:6px;">Vankomisin</div><div class="fi-type">İlaç</div></div>
-                            <div class="recent-item" data-action-click="goTo('emergency-hub')"><div class="ebadge sm" style="background:var(--amber-tint);">⚡</div><div class="fi-name" style="margin-top:6px;">Hiperkalemi Tedavisi</div><div class="fi-type">Acil Algoritma</div></div>
-                            <div class="recent-item" data-action-click="goTo('calc-hub')"><div class="ebadge sm" style="background:var(--teal-tint);">🩺</div><div class="fi-name" style="margin-top:6px;">Schwartz GFR</div><div class="fi-type">Hesaplama</div></div>
-                        </div>
+                        <div class="hscroll" id="homeRecent"></div>
 
                         <div style="height:14px;"></div>
                     </div>
@@ -236,7 +215,7 @@
                     <div class="screen" id="screen-calc-hub">
                         <div class="hero">
                             <div class="hero-brand"><span class="emoji">🧮</span><div><h1>Hesaplama Araçları</h1></div></div>
-                            <div class="hero-sub">23 klinik hesaplayıcı</div>
+                            <div class="hero-sub" id="calcCountSub"></div>
                             <div class="search-field"><span class="emoji">🔍</span><input type="text" id="calcSearchInput" placeholder="Hesaplama ara" data-action-input="renderCalcList()"></div>
                         </div>
                         <div class="calc-cat-title" id="calcPopularTitle">⭐ Popüler</div>
@@ -304,7 +283,7 @@
                         <div class="hero" style="background:linear-gradient(135deg, var(--red) 0%, #B71C2F 100%);">
                             <div class="hero-brand"><span class="emoji">🚨</span><div><h1>Acil Yaklaşımlar</h1></div></div>
                             <div class="hero-sub">27 acil yaklaşım · kilo bazlı dozlar, hızlı rehberlik</div>
-                            <div class="search-field"><span class="emoji">🔍</span><input type="text" placeholder="Acil yaklaşım ara"></div>
+                            <div class="search-field"><span class="emoji">🔍</span><input id="emergencySearchInput" type="text" placeholder="Acil yaklaşım ara" data-action-input="renderEmergencyGrid()"></div>
                         </div>
                         <div class="emg-grid" id="emergencyGrid"></div>
                         <div style="height:12px;"></div>
@@ -386,10 +365,10 @@
                     </div>
 
                     <!-- ============ BÜYÜME EĞRİLERİ ============ -->
-                    <div class="screen" id="screen-growth">
-                        <div class="subheader-back">
+                    <div class="screen module-screen" id="screen-growth">
+                        <div class="subheader-back module-header">
                             <button class="backbtn" data-action-click="goBack('home')">←</button>
-                            <h1>📈 Büyüme Eğrileri</h1>
+                            <div><h1>📈 Büyüme Eğrileri</h1><p>Yaşa göre büyüme değerlendirmesi</p></div>
                         </div>
                         <div class="growth-inputs">
                             <div class="chiprow" style="padding:0; margin-bottom:10px;">
@@ -447,8 +426,8 @@
                                 <div class="more-list-item" data-action-click="goTo('newborn')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🍼</div><div class="ml-label">Yenidoğan</div><span class="ml-chev">›</span></div>
                                 <div class="more-list-item" data-action-click="goTo('scores')"><div class="ebadge sm" style="background:var(--green-tint);">📊</div><div class="ml-label">Skorlar &amp; Lab</div><span class="ml-chev">›</span></div>
                                 <div class="more-list-item" data-action-click="goTo('orders')"><div class="ebadge sm" style="background:var(--amber-tint);">📋</div><div class="ml-label">Order Şablonları</div><span class="ml-chev">›</span></div>
-                                <div class="more-list-item" data-action-click="showToast('Zehirlenmeler modülü bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--purple-tint);">⚗️</div><div class="ml-label">Zehirlenmeler</div><span class="ml-tag">Yakında</span></div>
-                                <div class="more-list-item" data-action-click="showToast('Büyüme Eğrileri bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--pink-tint);">📈</div><div class="ml-label">Büyüme Eğrileri</div><span class="ml-tag">Yakında</span></div>
+                                <div class="more-list-item" data-action-click="openEmergencyDetail('poisoning')"><div class="ebadge sm" style="background:var(--purple-tint);">⚗️</div><div class="ml-label">Zehirlenmeler</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('growth')"><div class="ebadge sm" style="background:var(--pink-tint);">📈</div><div class="ml-label">Büyüme Eğrileri</div><span class="ml-chev">›</span></div>
                             </div>
                         </div>
 
@@ -463,7 +442,7 @@
                             <h3>Kişisel</h3>
                             <div class="settings-card">
                                 <div class="more-list-item" data-action-click="goTo('recent')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🕐</div><div class="ml-label">Son Görüntülenenler</div><span class="ml-chev">›</span></div>
-                                <div class="more-list-item" data-action-click="showToast('Kaynaklar listesi bir sonraki sürümde')"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><div class="ml-label">Kaynaklar</div><span class="ml-tag">Yakında</span></div>
+                                <div class="more-list-item" data-action-click="goTo('resources')"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><div class="ml-label">Kaynaklar</div><span class="ml-chev">›</span></div>
                             </div>
                         </div>
 
@@ -471,17 +450,51 @@
                             <h3>Uygulama</h3>
                             <div class="settings-card">
                                 <div class="more-list-item" data-action-click="goTo('settings')"><div class="ebadge sm" style="background:var(--teal-tint);">⚙️</div><div class="ml-label">Ayarlar</div><span class="ml-chev">›</span></div>
-                                <div class="more-list-item" data-action-click="showToast('PediAsist · v0.9 (Geliştirme)')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="ml-label">Uygulama Hakkında</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('about')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="ml-label">Uygulama Hakkında</div><span class="ml-chev">›</span></div>
                             </div>
                         </div>
                         <p style="text-align:center; font-size:11.5px; color:var(--text-500); margin:16px 0 6px;">PediAsist · Arş. Gör. Dr. için geliştirilmektedir</p>
                     </div>
 
-                    <!-- ============ AYARLAR ============ -->
-                    <div class="screen" id="screen-settings">
-                        <div class="subheader-back">
+                    <!-- ============ KAYNAKLAR ============ -->
+                    <div class="screen module-screen" id="screen-resources">
+                        <div class="subheader-back module-header">
                             <button class="backbtn" data-action-click="goBack('more')">←</button>
-                            <h1>⚙️ Ayarlar</h1>
+                            <div><h1>📖 Kaynaklar</h1><p>İçerik doğrulama ve referans dizini</p></div>
+                        </div>
+                        <div class="warning-banner"><span>⚠️</span><p>Kaynak listesi bilgilendirme amaçlıdır. Klinik uygulama öncesinde kurum protokolü ve güncel birincil kaynak doğrulanmalıdır.</p></div>
+                        <div class="section"><div class="section-head"><h2>Referans dizini</h2></div></div>
+                        <div class="module-list" id="resourceListContainer"></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ GİZLİLİK ============ -->
+                    <div class="screen" id="screen-privacy">
+                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('settings')">←</button><h1>🛡️ Gizlilik</h1></div>
+                        <div class="warning-banner"><span>⚠️</span><p>PediAsist klinik kararın yerine geçmez. Hasta kimliği veya klinik kayıt içeren bilgileri uygulama yedeklerine eklemeyin.</p></div>
+                        <div class="section"><div class="section-head"><h2>Yerel kullanım</h2></div></div>
+                        <div class="simple-card"><div class="sc-head"><div class="ebadge sm" style="background:var(--teal-tint);">📱</div><div class="sc-title">Veriler cihazda tutulur</div></div><p>Favoriler, son görüntülenenler, tema, arama geçmişi ve aşı tamamlanmaları yalnızca bu cihazın yerel depolamasında saklanır.</p></div>
+                        <div class="simple-card"><div class="sc-head"><div class="ebadge sm" style="background:var(--babyblue-tint);">☁️</div><div class="sc-title">Yedek sizin kontrolünüzdedir</div></div><p>Yedek alma işlemi veriyi panoya kopyalar. Paylaşım veya saklama işlemi yalnızca sizin seçiminizle gerçekleşir.</p></div>
+                        <div class="simple-card"><div class="sc-head"><div class="ebadge sm" style="background:var(--amber-tint);">🔒</div><div class="sc-title">Güvenli kullanım</div></div><p>Yedek metnini güvenilir olmayan uygulamalarla paylaşmayın. Cihazı devretmeden önce Ayarlar üzerinden yerel verileri temizleyin.</p></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ HAKKINDA ============ -->
+                    <div class="screen module-screen" id="screen-about">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>ℹ️ PediAsist Hakkında</h1><p>Çevrimdışı pediatrik klinik rehber</p></div></div>
+                        <div class="offline-badge">✅ Çevrimdışı kullanım için tasarlandı</div>
+                        <div class="section"><div class="section-head"><h2>Uygulama</h2></div></div>
+                        <div class="simple-card"><div class="sc-head"><div class="ebadge sm" style="background:var(--teal-tint);">🩺</div><div class="sc-title">PediAsist</div></div><p>Pediatrik klinik içeriklere, acil yaklaşımlara, hesaplayıcılara ve referanslara hızlı erişim sağlayan yerel bir rehberdir.</p></div>
+                        <div class="simple-card"><div class="sc-head"><div class="ebadge sm" style="background:var(--amber-tint);">⚠️</div><div class="sc-title">Klinik güvenlik</div></div><p>İçerikler eğitim ve karar destek amaçlıdır. Her klinik uygulamadan önce kurum protokolü, hasta özellikleri ve güncel birincil kaynak doğrulanmalıdır.</p></div>
+                        <div class="simple-card" data-action-click="goTo('resources')"><div class="sc-head"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><div class="sc-title">Kaynaklar</div></div><p>Uygulamada listelenen kaynakları ve doğrulama notlarını görüntülemek için dokunun.</p></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
+                    <!-- ============ AYARLAR ============ -->
+                    <div class="screen module-screen" id="screen-settings">
+                        <div class="subheader-back module-header">
+                            <button class="backbtn" data-action-click="goBack('more')">←</button>
+                            <div><h1>⚙️ Ayarlar</h1><p>Görünüm, veri ve kullanım tercihleri</p></div>
                         </div>
                         <div class="offline-badge">✅ Çevrimdışı Kullanım: Aktif</div>
 
@@ -493,25 +506,26 @@
                                     <div class="theme-opt" id="themeOpt-dark" data-action-click="setTheme('dark')"><span class="emoji">🌙</span><span>Koyu Tema</span></div>
                                     <div class="theme-opt" id="themeOpt-system" data-action-click="setTheme('system')"><span class="emoji">🖥️</span><span>Sistem</span></div>
                                 </div>
-                                <div class="settings-row" data-action-click="showToast('Yazı boyutu: Orta seçildi')"><div class="ebadge sm" style="background:var(--navy-tint);">🔤</div><div class="sr-label">Yazı Boyutu</div><div class="sr-value">Orta</div></div>
+                                <div class="settings-row" data-action-click="cycleFontSize()"><div class="ebadge sm" style="background:var(--navy-tint);">🔤</div><div class="sr-label">Yazı Boyutu</div><div class="sr-value" id="fontSizeValue">Orta</div></div>
                             </div>
                         </div>
 
                         <div class="settings-group">
                             <h3>Klinik Tercihler</h3>
                             <div class="settings-card">
-                                <div class="settings-row" data-action-click="showToast('Hızlı Araçlar düzenleme modu açıldı')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🧩</div><div class="sr-label">Ana Sayfa Hızlı Araçlarını Düzenle</div><span class="sr-chev">›</span></div>
-                                <div class="settings-row" data-action-click="showToast('Varsayılan klinik birim: Çocuk Acil')"><div class="ebadge sm" style="background:var(--red-tint);">🏥</div><div class="sr-label">Varsayılan Klinik Birim</div><div class="sr-value">Çocuk Acil</div></div>
-                                <div class="settings-row" data-action-click="showToast('Hesaplama ondalık ayarı: 2 basamak')"><div class="ebadge sm" style="background:var(--teal-tint);">🔢</div><div class="sr-label">Hesaplama Ondalık Ayarı</div><div class="sr-value">2 basamak</div></div>
+                                <div class="settings-row" data-action-click="goTo('quick-tools-settings')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🧩</div><div class="sr-label">Ana Sayfa Hızlı Araçlarını Düzenle</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="cycleClinicUnit()"><div class="ebadge sm" style="background:var(--red-tint);">🏥</div><div class="sr-label">Varsayılan Klinik Birim</div><div class="sr-value" id="clinicUnitValue">Çocuk Acil</div></div>
+                                <div class="settings-row" data-action-click="cycleDecimalPlaces()"><div class="ebadge sm" style="background:var(--teal-tint);">🔢</div><div class="sr-label">Hesaplama Ondalık Ayarı</div><div class="sr-value" id="decimalValue">2 basamak</div></div>
                             </div>
                         </div>
 
                         <div class="settings-group">
                             <h3>Bildirimler ve Veri</h3>
                             <div class="settings-card">
-                                <div class="settings-row"><div class="ebadge sm" style="background:var(--amber-tint);">🔔</div><div class="sr-label">Bildirimler</div><div class="switch on" data-action-click="this.classList.toggle('on')"><div class="knob"></div></div></div>
-                                <div class="settings-row" data-action-click="showToast('Veriler yedeklendi')"><div class="ebadge sm" style="background:var(--green-tint);">☁️</div><div class="sr-label">Verileri Yedekle</div><span class="sr-chev">›</span></div>
-                                <div class="settings-row" data-action-click="showToast('Bu işlem geri alınamaz — onay adımı burada gösterilecek')"><div class="ebadge sm" style="background:var(--red-tint);">🗑️</div><div class="sr-label" style="color:var(--red-text);">Yerel Verileri Temizle</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row settings-note"><div class="ebadge sm" style="background:var(--amber-tint);">🔔</div><div class="sr-label">Bildirimler</div><div class="sr-value">Bu sürümde desteklenmiyor</div></div>
+                                <div class="settings-row" data-action-click="exportUserData()"><div class="ebadge sm" style="background:var(--green-tint);">☁️</div><div class="sr-label">Yedeği Panoya Kopyala</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="importUserData()"><div class="ebadge sm" style="background:var(--babyblue-tint);">📥</div><div class="sr-label">Yedeği Geri Yükle</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="clearUserData()"><div class="ebadge sm" style="background:var(--red-tint);">🗑️</div><div class="sr-label" style="color:var(--red-text);">Yerel Verileri Temizle</div><span class="sr-chev">›</span></div>
                             </div>
                         </div>
 
@@ -519,46 +533,53 @@
                             <h3>Kaynak ve Gizlilik</h3>
                             <div class="settings-card">
                                 <div class="settings-row"><div class="ebadge sm" style="background:var(--navy-tint);">🕐</div><div class="sr-label">Kaynak Güncelleme Tarihi</div><div class="sr-value">Temmuz 2026</div></div>
-                                <div class="settings-row" data-action-click="showToast('Gizlilik politikası')"><div class="ebadge sm" style="background:var(--teal-tint);">🛡️</div><div class="sr-label">Gizlilik</div><span class="sr-chev">›</span></div>
-                                <div class="settings-row" data-action-click="showToast('PediAsist · v0.9 (Geliştirme)')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="sr-label">Uygulama Hakkında</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="goTo('privacy')"><div class="ebadge sm" style="background:var(--teal-tint);">🛡️</div><div class="sr-label">Gizlilik</div><span class="sr-chev">›</span></div>
+                                <div class="settings-row" data-action-click="goTo('about')"><div class="ebadge sm" style="background:var(--surface-alt);">ℹ️</div><div class="sr-label">Uygulama Hakkında</div><span class="sr-chev">›</span></div>
                             </div>
                         </div>
                         <div style="height:14px;"></div>
                     </div>
 
+                    <div class="screen module-screen" id="screen-quick-tools-settings">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('settings')">←</button><div><h1>🧩 Hızlı Araçlar</h1><p>Ana sayfadaki sıralamayı değiştirin</p></div></div>
+                        <div class="section"><div class="section-head"><h2>Görüntüleme sırası</h2></div></div>
+                        <div class="settings-group module-list" style="margin-top:0;"><div class="settings-card" id="quickToolsEditorList"></div></div>
+                        <div style="height:14px;"></div>
+                    </div>
+
                     <!-- ============ YENİDOĞAN ============ -->
-                    <div class="screen" id="screen-newborn">
-                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🍼 Yenidoğan</h1></div>
-                        <div id="newbornListContainer" style="padding-top:6px;"></div>
+                    <div class="screen module-screen" id="screen-newborn">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>🍼 Yenidoğan</h1><p>Yenidoğan değerlendirme ve bakım başlıkları</p></div></div>
+                        <div class="module-list" id="newbornListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
 
                     <!-- ============ SKORLAMALAR ============ -->
-                    <div class="screen" id="screen-scores">
-                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>📊 Skorlar &amp; Lab</h1></div>
-                        <div id="scoreListContainer" style="padding-top:6px;"></div>
+                    <div class="screen module-screen" id="screen-scores">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>📊 Skorlar &amp; Lab</h1><p>Klinik skorlar ve laboratuvar referansları</p></div></div>
+                        <div class="module-list" id="scoreListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
 
                     <!-- ============ ORDER ŞABLONLARI ============ -->
-                    <div class="screen" id="screen-orders">
-                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>📋 Order Şablonları</h1></div>
+                    <div class="screen module-screen" id="screen-orders">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>📋 Order Şablonları</h1><p>Kurum protokolüyle doğrulanması gereken taslaklar</p></div></div>
                         <div class="warning-banner"><span>⚠️</span><p>Order şablonları eğitim ve tasarım amaçlıdır; kullanmadan önce hastaya özgü klinik durum ve kurum protokolüyle doğrulayın.</p></div>
-                        <div id="orderListContainer" style="padding-top:6px;"></div>
+                        <div class="module-list" id="orderListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
 
                     <!-- ============ SERVİS / POLİKLİNİK ============ -->
-                    <div class="screen" id="screen-diseases">
-                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🩺 Klinik Konular</h1></div>
-                        <div id="diseaseListContainer" style="padding-top:6px;"></div>
+                    <div class="screen module-screen" id="screen-diseases">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>🩺 Klinik Konular</h1><p>Servis ve poliklinik için hızlı başvuru notları</p></div></div>
+                        <div class="module-list" id="diseaseListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
 
                     <!-- ============ SON GÖRÜNTÜLENENLER ============ -->
-                    <div class="screen" id="screen-recent">
-                        <div class="subheader-back"><button class="backbtn" data-action-click="goBack('more')">←</button><h1>🕐 Son Görüntülenenler</h1></div>
-                        <div id="recentListContainer" style="padding-top:6px;"></div>
+                    <div class="screen module-screen" id="screen-recent">
+                        <div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>🕐 Son Görüntülenenler</h1><p>Yakın zamanda açtığınız içerikler</p></div></div>
+                        <div class="module-list" id="recentListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
 
@@ -642,7 +663,9 @@
     <script src="./js/data/diseases.js"></script>
     <script src="./js/core/storage.js"></script>
     <script src="./js/core/state.js"></script>
+    <script src="./js/core/preferences.js"></script>
     <script src="./js/core/theme.js"></script>
+    <script src="./js/core/userData.js"></script>
     <script src="./js/core/router.js"></script>
     <script src="./js/core/errorHandler.js"></script>
     <script src="./js/core/eventDelegation.js"></script>
@@ -656,6 +679,7 @@
     <script src="./js/screens/search.js"></script>
     <script src="./js/screens/emergency.js"></script>
     <script src="./js/screens/library.js"></script>
+    <script src="./js/screens/resources.js"></script>
     <script src="./js/screens/favorites.js"></script>
     <script src="./js/screens/growth.js"></script>
     <script src="./js/screens/calculators.js"></script>

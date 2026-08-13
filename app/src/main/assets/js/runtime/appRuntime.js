@@ -21,7 +21,7 @@
       input.value = v;
       input.dispatchEvent(new Event('input'));
     }
-    function fmtTR(n, digits){ return n.toLocaleString('tr-TR', {minimumFractionDigits:digits, maximumFractionDigits:digits}); }
+    function fmtTR(n, digits){ return typeof PediAsistPreferences !== 'undefined' ? PediAsistPreferences.formatNumber(n, digits) : n.toLocaleString('tr-TR', {minimumFractionDigits:digits, maximumFractionDigits:digits}); }
     function calcAdrenalinDose(){
       const wInput = document.getElementById('adrWeight');
       if(!wInput) return;
@@ -122,10 +122,20 @@
       categoryIds.forEach(id=>{ if(!CAT_BY_ID[id]) CATEGORY_ISSUES.push('Bilinmeyen kategori: '+d.id+' → '+id); });
     });
     function isKnownDrugCategory(id){ return id === 'all' || Boolean(CAT_BY_ID[id]); }
-    function getDrugCategoryCount(id){ return id === 'all' ? DRUGS.length : DRUGS.filter(d=>Array.isArray(d.cat) && d.cat.includes(id)).length; }
+    // Drug data is static for an app session. Build counts once instead of filtering the
+    // full list once per visible category chip.
+    const DRUG_CATEGORY_COUNTS = DRUGS.reduce((counts, drug) => {
+      (Array.isArray(drug.cat) ? drug.cat : []).forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+      return counts;
+    }, Object.create(null));
+    function getDrugCategoryCount(id){ return id === 'all' ? DRUGS.length : (DRUG_CATEGORY_COUNTS[id] || 0); }
 
     function escapeHtml(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    function fmt(s){ return escapeHtml(s).replace(/\n/g,'<br>'); }
+    function isUnverifiedClinicalValue(value){ return String(value || '').includes('Kurum protokol'); }
+    function fmt(s){
+      if(isUnverifiedClinicalValue(s)) return '<span class="unverified-clinical">Doğrulanmamış klinik alan — kurum protokolü ve güncel kaynakla teyit edilmelidir.</span>';
+      return escapeHtml(s).replace(/\n/g,'<br>');
+    }
     function escAttr(s){ return (s==null?'':String(s)).replace(/'/g,'&#39;').replace(/"/g,'&quot;'); }
     function trLower(s){ return (s||'').toLocaleLowerCase('tr-TR'); }
     function normalizeText(s){
@@ -138,25 +148,45 @@
         .replace(/\s+/g, ' ')
         .trim();
     }
-    function field(label, val, strong){ if(!val) return ''; return `<div class="dfield"><div class="dlabel">${label}</div><div class="dvalue ${strong?'strong':''}">${fmt(val)}</div></div>`; }
+    function field(label, val, strong){
+      if(!val) return '';
+      const unverified = isUnverifiedClinicalValue(val);
+      return `<div class="dfield ${unverified?'dfield-unverified':''}"><div class="dlabel">${label}${unverified?'<span class="unverified-badge">Doğrulanmamış</span>':''}</div><div class="dvalue ${strong?'strong':''}">${fmt(val)}</div></div>`;
+    }
+    function drugSourceHTML(source){
+      return isUnverifiedClinicalValue(source) ? '<span class="unverified-clinical">Doğrulanmamış kaynak — klinik kullanım öncesi teyit gereklidir.</span>' : escapeHtml(source || 'Kaynak belirtilmemiş');
+    }
 
     /* ---- favori / son görüntülenen (bu önizlemede yalnızca bellekte tutulur) ---- */
     let favorites = PediAsistState.get('favorites');
     let recentItems = PediAsistState.get('recentItems');
     function isFavorite(type,id){ return favorites.some(f=>f.type===type && f.id===id); }
+    function renderHomeCollections(){
+      const favoritesWrap = document.getElementById('homeFavorites');
+      const recentWrap = document.getElementById('homeRecent');
+      const empty = (message) => `<div class="home-collection-empty">${escapeHtml(message)}</div>`;
+      const itemHTML = (item, recent) => `
+        <div class="${recent ? 'recent-item' : 'fav-item'}" data-action-click="openFavItem('${item.type}','${item.id}')">
+          <div class="fi-top"><div class="ebadge sm" style="background:var(--teal-tint);">${typeEmoji(item.type)}</div>${recent ? '' : `<button class="star-btn on" aria-label="Favorilerden çıkar" data-action-click="toggleFavorite('${item.type}','${item.id}','${escAttr(item.name)}',event)">⭐</button>`}</div>
+          <div class="fi-name">${escapeHtml(item.name)}</div><div class="fi-type">${escapeHtml(typeLabel(item.type))}</div>
+        </div>`;
+      if(favoritesWrap) favoritesWrap.innerHTML = favorites.length ? favorites.slice(0, 6).map(item => itemHTML(item, false)).join('') : empty('Henüz favori eklenmedi.');
+      if(recentWrap) recentWrap.innerHTML = recentItems.length ? recentItems.slice(0, 6).map(item => itemHTML(item, true)).join('') : empty('Henüz görüntülenen içerik yok.');
+    }
     function toggleFavorite(type,id,name,event){
       if(event) event.stopPropagation();
       const idx = favorites.findIndex(f=>f.type===type && f.id===id);
       if(idx>=0){ favorites.splice(idx,1); showToast('Favorilerden çıkarıldı'); }
       else { favorites.unshift({type,id,name,ts:Date.now()}); showToast('Favorilere eklendi'); }
       PediAsistState.set('favorites', favorites);
-      renderDrugList(); renderCalcHub(); renderEmergencyGrid(); renderFavorites(); renderModalFavBtn();
+      renderDrugList(); renderCalcHub(); renderEmergencyGrid(); renderFavorites(); renderHomeCollections(); renderModalFavBtn();
     }
     function addRecent(type,id,name){
       recentItems = recentItems.filter(r=>!(r.type===type && r.id===id));
       recentItems.unshift({type,id,name,ts:Date.now()});
       if(recentItems.length>20) recentItems = recentItems.slice(0,20);
       PediAsistState.set('recentItems', recentItems);
+      renderHomeCollections();
     }
     function typeLabel(type){ return {drug:'İlaç', calc:'Hesaplama', emergency:'Acil Yaklaşım'}[type] || type; }
     function typeEmoji(type){ return {drug:'💊', calc:'🧮', emergency:'🚨'}[type] || '📄'; }
@@ -209,6 +239,8 @@
     function calcIcon(c){ return CALC_ICON_OVERRIDE[c.id] || ie(c.icon); }
     
     const WORKING_CALCS = ['weight-dose','infusion-rate','holliday-segar','corrected-sodium','anion-gap','schwartz-gfr','gir','dehydration-deficit','osmolality','adrenalin-infusion','noradrenalin-infusion','dopamine-infusion','dobutamine-infusion','milrinone-infusion'];
+    const MEDICAL_VALIDATION_REQUIRED_CALCS = ['dka-fluid','blood-product','hypoglycemia-dextrose','hyperkalemia','newborn-fluid','tpn-basic','seizure-loading','sedoanalgesia'];
+    function isCalculatorClinicallyVerified(id){ return MEDICAL_VALIDATION_REQUIRED_CALCS.indexOf(id) === -1; }
     /* ---- DKA Dekstroz + SF Karışımı (özel çok seçenekli hesaplayıcı) ---- */
     /* ---- Vücut Yüzey Alanı (ağırlık bazlı, Genel/Yenidoğan modu, 1.73 m² tavan) ---- */
     let bsaMode = 'general';

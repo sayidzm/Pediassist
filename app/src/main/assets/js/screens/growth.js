@@ -41,7 +41,9 @@
       const matched = applyGrowthPercentile(age, metricValue, checkedMetric, growthSex);
       const weightText = weightValue > 0 ? `Kilo: ${weightValue} kg` : 'Kilo: belirtilmedi';
       const unit = checkedMetric === 'boy' ? 'cm' : 'kg';
-      const note = matched.percentile >= 90 ? 'Bu değer eğride yüksek persentilin üzerinde, klinik izlemi sürdürün.' : matched.percentile <= 10 ? 'Bu değer düşük persentilin altında; değerlendirme önerilir.' : 'Bu değer genel büyüme aralığı içinde görünmektedir.';
+      const note = GROWTH_REFERENCE.clinicalValidation === 'verified'
+        ? (matched.percentile >= 90 ? 'Bu değer eğride yüksek persentilin üzerinde, klinik izlemi sürdürün.' : matched.percentile <= 10 ? 'Bu değer düşük persentilin altında; değerlendirme önerilir.' : 'Bu değer genel büyüme aralığı içinde görünmektedir.')
+        : GROWTH_REFERENCE.notice;
       if(output){
         output.innerHTML = `
           <div class="dose-card">
@@ -65,11 +67,7 @@
         const maxValue = Math.max(...Object.values(curves).flat().map(([,y]) => y));
         const minValue = Math.min(...Object.values(curves).flat().map(([,y]) => y));
         const dataPoints = percentiles.map(p => ({p, pts: curves[String(p)]}));
-        const valueForAge = (pKey, val) => {
-          const arr = curves[String(pKey)];
-          const found = arr.find(([x]) => Number(x) === Number(val));
-          return found ? found[1] : arr[arr.length - 1][1];
-        };
+        const valueForAge = (pKey, val) => interpolateGrowthValue(curves[String(pKey)], val);
         const drawLine = (pts, color) => pts.map(([x,y]) => `${x * 28 + 10},${((maxValue - y) / (maxValue - minValue || 1)) * 120 + 12}`).join(' ');
         const pointsForValue = dataPoints.map(({p, pts}) => {
           const value = valueForAge(p, age);
@@ -145,6 +143,8 @@
       const target = VACCINE_SCHEDULE.find(item => item.id === id);
       if(!target) return;
       target.done = !target.done;
+      vaccineCompletion[target.id] = target.done;
+      PediAsistStorage.set('vaccineCompletion', vaccineCompletion);
       if(btn){
         btn.textContent = target.done ? '✅ Tamamlandı' : '⬜ Yapılacak';
       }
@@ -157,11 +157,25 @@
     let growthSex = 'erkek';
     let growthMetric = 'boy';
     let vaccineFilter = 'all';
+    let vaccineCompletion = PediAsistStorage.get('vaccineCompletion', {});
+    VACCINE_SCHEDULE.forEach(item=>{ item.done = Boolean(vaccineCompletion[item.id]); });
 
 
 
     function round2(v){ return Number(v || 0).toFixed(1); }
-    function applyGrowthPercentile(age, value, type, sex) {
+    function interpolateGrowthValue(points, age){
+      if(!Array.isArray(points) || !points.length) return null;
+      const targetAge = Number(age);
+      if(!Number.isFinite(targetAge) || targetAge < points[0][0] || targetAge > points[points.length - 1][0]) return null;
+      for(let index = 1; index < points.length; index += 1){
+        const lower = points[index - 1];
+        const upper = points[index];
+        if(targetAge === lower[0]) return lower[1];
+        if(targetAge <= upper[0]) return lower[1] + (upper[1] - lower[1]) * ((targetAge - lower[0]) / (upper[0] - lower[0]));
+      }
+      return points[points.length - 1][1];
+    }
+    function applyGrowthPercentileLegacy(age, value, type, sex) {
       const curves = GROWTH_CURVES[sex][type];
       if(!curves) return {percentile: 50, status: 'Veri yok'};
       const entries = Object.keys(curves).map(Number).sort((a,b)=>a-b);
@@ -190,4 +204,20 @@
       percentile = nearest ? nearest.p : 50;
       const status = percentile >= 90 ? 'Yüksek' : percentile <= 10 ? 'Düşük' : 'Uygun';
       return {percentile, status};
+    }
+
+    function applyGrowthPercentile(age, value, type, sex) {
+      const curves = GROWTH_CURVES[sex] && GROWTH_CURVES[sex][type];
+      const ageValue = Number(age);
+      const metricValue = Number(value);
+      if(!curves || !Number.isFinite(ageValue) || !Number.isFinite(metricValue) || metricValue <= 0){
+        return {percentile:null, status:'Geçersiz veri'};
+      }
+      const sample = Object.entries(curves).map(([percentile, points]) => ({
+        percentile:Number(percentile),
+        value:interpolateGrowthValue(points, ageValue)
+      })).filter(entry => entry.value !== null);
+      if(!sample.length) return {percentile:null, status:'Yaş aralık dışında'};
+      const nearest = sample.sort((a,b) => Math.abs(a.value - metricValue) - Math.abs(b.value - metricValue))[0];
+      return {percentile:nearest.percentile, status:'Klinik doğrulama gerekli'};
     }
