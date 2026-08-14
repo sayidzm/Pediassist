@@ -61,6 +61,7 @@
       if(!c) return;
       addRecent('calc', c.id, c.name);
       openDetailModal(c.name, calcDetailBodyHTML(c), {type:'calc', id:c.id, name:c.name});
+      setTimeout(function(){ if(PediAsistPatient.applyToCalculator()) showToast('Aktif Hasta Profilinden dolduruldu'); },0);
     }
 
 
@@ -475,7 +476,7 @@
         <div class="expandable open" style="margin:12px 0 0;">
           <div class="exp-head" data-action-click="toggleExpand(this.parentElement)"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><span class="exp-title">Formül ve Adımlar</span><span class="chev">›</span></div>
           <div class="exp-body">${escapeHtml(formula)}<br><br>${steps||''}</div>
-        </div>`;
+        </div><div class="section"><button class="btn-ghost" style="width:100%;" data-action-click="sharePediAsistContent('PediAsist – Hesaplama Sonucu','${escAttr(value+' ('+unit+')')}')">📤 Paylaş</button><p style="font-size:11px;color:var(--text-500);margin:8px 0 0;">Hasta bağlamı, notlar, alerji ve kronik hastalıklar paylaşılmaz.</p></div>`;
     }
 
     function runCalc(id){

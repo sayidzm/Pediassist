@@ -101,7 +101,8 @@
                             <div class="hero-sub" id="drugsCountSub">163 ilaç · Çevrimdışı erişilebilir</div>
                             <div class="search-field"><span class="emoji">🔍</span><input type="text" id="drugSearchInput" placeholder="İlaç, etken madde ara" data-action-input="renderDrugList()"></div>
                         </div>
-                        <div class="chiprow" id="drugCatChips"></div>
+                        <div class="drug-category-bar"><div class="drug-category-current" id="drugCategoryCurrent"></div><button type="button" class="drug-category-more" id="drugCategoryMore" aria-label="İlaç kategorilerini aç" aria-expanded="false" data-action-click="toggleDrugCategoryMenu()">⋮</button></div>
+                        <aside class="drug-category-panel" id="drugCategoryPanel" hidden aria-label="İlaç kategorileri"><div class="drug-category-panel-head"><div><span>Kategoriler</span><small>İlaç grubunu seçin</small></div><button type="button" class="drug-category-close" aria-label="Kategori panelini kapat" data-action-click="toggleDrugCategoryMenu()">×</button></div><div class="drug-category-menu" id="drugCatChips"></div></aside>
                         <div id="drugListContainer" style="padding-top:4px;"></div>
                         <div style="height:16px;"></div>
                     </div>
@@ -443,6 +444,8 @@
                             <div class="settings-card">
                                 <div class="more-list-item" data-action-click="goTo('recent')"><div class="ebadge sm" style="background:var(--babyblue-tint);">🕐</div><div class="ml-label">Son Görüntülenenler</div><span class="ml-chev">›</span></div>
                                 <div class="more-list-item" data-action-click="goTo('resources')"><div class="ebadge sm" style="background:var(--navy-tint);">📖</div><div class="ml-label">Kaynaklar</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('patient-profile')"><div class="ebadge sm" style="background:var(--green-tint);">👤</div><div class="ml-label">Hasta Profili</div><span class="ml-chev">›</span></div>
+                                <div class="more-list-item" data-action-click="goTo('notes')"><div class="ebadge sm" style="background:var(--amber-tint);">📝</div><div class="ml-label">Notlarım</div><span class="ml-chev">›</span></div>
                             </div>
                         </div>
 
@@ -467,6 +470,9 @@
                         <div class="module-list" id="resourceListContainer"></div>
                         <div style="height:14px;"></div>
                     </div>
+
+                    <div class="screen module-screen" id="screen-patient-profile"><div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>👤 Hasta Profili</h1><p>Aktif hasta bağlamını yönet</p></div></div><div class="warning-banner"><span>🛡️</span><p>Bu bilgiler yalnızca bu cihazda tutulur ve hasta kimliği içermez.</p></div><div id="patientProfileContent" class="module-list"></div><div class="section"><button class="btn-primary" data-action-click="editPatientProfile()">Profil Oluştur / Düzenle</button><button class="btn-ghost" style="width:100%;margin-top:10px;" data-action-click="clearPatientProfile()">Profili Temizle</button></div></div>
+                    <div class="screen module-screen" id="screen-notes"><div class="subheader-back module-header"><button class="backbtn" data-action-click="goBack('more')">←</button><div><h1>📝 Notlarım</h1><p>Yalnızca cihazında saklanan kişisel notlar</p></div></div><div id="notesListContainer" class="module-list"></div></div>
 
                     <!-- ============ GİZLİLİK ============ -->
                     <div class="screen" id="screen-privacy">
@@ -664,6 +670,8 @@
     <script src="./js/core/storage.js"></script>
     <script src="./js/core/state.js"></script>
     <script src="./js/core/preferences.js"></script>
+    <script src="./js/core/patientNotes.js"></script>
+    <script src="./js/core/sharing.js"></script>
     <script src="./js/core/theme.js"></script>
     <script src="./js/core/userData.js"></script>
     <script src="./js/core/router.js"></script>

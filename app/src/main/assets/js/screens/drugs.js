@@ -3,11 +3,14 @@
     // Compact category selector. Category data and filtering remain centralised in CATEGORIES.
     function renderDrugCatChips(){
       const wrap = document.getElementById('drugCatChips');
+      const current = document.getElementById('drugCategoryCurrent');
       if(!wrap) return;
       if(!isKnownDrugCategory(currentDrugCat)) currentDrugCat = 'all';
-      let html = `<button type="button" class="chip drug-category ${currentDrugCat==='all'?'active':''}" data-filter="all" aria-pressed="${currentDrugCat==='all'}" data-action-click="setDrugCat('all',this)"><span class="drug-category-dot drug-category-dot-all"></span><span class="drug-category-label">T&#252;m&#252;</span></button>`;
+      const activeCategory = currentDrugCat === 'all' ? {name:'Tümü', color:'teal'} : CAT_BY_ID[currentDrugCat];
+      if(current) current.innerHTML = `<span class="drug-category-dot" style="--category-dot:var(--${cv(activeCategory.color)})"></span><span>${escapeHtml(activeCategory.name)}</span>`;
+      let html = `<button type="button" class="drug-category-menu-item ${currentDrugCat==='all'?'active':''}" data-filter="all" aria-pressed="${currentDrugCat==='all'}" data-action-click="setDrugCat('all')"><span class="drug-category-dot drug-category-dot-all"></span><span class="drug-category-label">T&#252;m&#252;</span></button>`;
       CATEGORIES.forEach(c=>{
-        html += `<button type="button" class="chip drug-category ${currentDrugCat===c.id?'active':''}" data-filter="${c.id}" aria-pressed="${currentDrugCat===c.id}" data-action-click="setDrugCat('${c.id}',this)"><span class="drug-category-dot" style="--category-dot:var(--${cv(c.color)})"></span><span class="drug-category-label">${escapeHtml(c.name)}</span></button>`;
+        html += `<button type="button" class="drug-category-menu-item ${currentDrugCat===c.id?'active':''}" data-filter="${c.id}" aria-pressed="${currentDrugCat===c.id}" data-action-click="setDrugCat('${c.id}')"><span class="drug-category-dot" style="--category-dot:var(--${cv(c.color)})"></span><span class="drug-category-label">${escapeHtml(c.name)}</span></button>`;
       });
       wrap.innerHTML = html;
     }
@@ -16,13 +19,21 @@
       currentDrugCat = isKnownDrugCategory(catId) ? catId : 'all';
       const chips = document.getElementById('drugCatChips');
       if(chips){
-        chips.querySelectorAll('.drug-category').forEach(chip=>{
+        chips.querySelectorAll('.drug-category-menu-item').forEach(chip=>{
           const selected = chip.dataset.filter===currentDrugCat;
           chip.classList.toggle('active', selected);
           chip.setAttribute('aria-pressed', String(selected));
         });
       }
+      const panel = document.getElementById('drugCategoryPanel'); const button=document.getElementById('drugCategoryMore');
+      if(panel){ panel.hidden=true; } if(button) button.setAttribute('aria-expanded','false');
+      renderDrugCatChips();
       renderDrugList();
+    }
+
+    function toggleDrugCategoryMenu(){
+      const panel=document.getElementById('drugCategoryPanel'), button=document.getElementById('drugCategoryMore'); if(!panel)return;
+      panel.hidden=!panel.hidden; if(button) button.setAttribute('aria-expanded',String(!panel.hidden));
     }
 
     let drugSearchIndex = null;

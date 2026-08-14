@@ -36,7 +36,7 @@
         <div class="simple-card" id="library-order-${o.id}">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;">
             <div class="sc-title" style="color:var(--${cv(o.color)}-text);">${escapeHtml(o.name)}</div>
-            <button class="btn-ghost" style="padding:7px 10px; font-size:11.5px; flex-shrink:0;" data-action-click="copyOrderText(${i}, this)">📋 Kopyala</button>
+            <div style="display:flex;gap:6px;"><button class="btn-ghost" style="padding:7px 10px; font-size:11.5px;" data-action-click="copyOrderText(${i}, this)">📋 Kopyala</button><button class="btn-ghost" style="padding:7px 10px; font-size:11.5px;" data-action-click="shareOrder(${i})">📤 Paylaş</button></div>
           </div>
           <div class="order-box">${fmt(o.text)}</div>
         </div>`).join('');
@@ -47,6 +47,7 @@
       const done = ()=>{ const orig = btn.innerHTML; btn.innerHTML='✅ Kopyalandı'; setTimeout(()=>{btn.innerHTML=orig;}, 1500); };
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(done); } else { done(); }
     }
+    function shareOrder(idx){ var order=ORDER_TEMPLATES[idx]; sharePediAsistContent('PediAsist – Order Taslağı: '+order.name, order.text); }
 
     function openLibrarySearchItem(type, id){
       const screenByType = {disease:'diseases', newborn:'newborn', score:'scores', order:'orders'};

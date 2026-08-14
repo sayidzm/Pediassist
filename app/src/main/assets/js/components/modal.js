@@ -32,7 +32,8 @@
     function openDetailModal(title, bodyHTML, favInfo){
       modalFavInfo = favInfo || null;
       document.getElementById('dmTitle').textContent = title;
-      document.getElementById('dmBody').innerHTML = bodyHTML + '<div style="height:20px;"></div>';
+      var noteAction = favInfo ? '<div class="section"><button class="btn-ghost" style="width:100%;" data-action-click="addPersonalNote(\''+favInfo.type+'\',\''+favInfo.id+'\',\''+escAttr(favInfo.name)+'\')">📝 Not Ekle / Düzenle</button><p style="font-size:11px;color:var(--text-500);margin:8px 0 0;">Not yalnızca cihazında saklanır ve klinik içerik değildir.</p></div>' : '';
+      document.getElementById('dmBody').innerHTML = bodyHTML + noteAction + '<div style="height:20px;"></div>';
       renderModalFavBtn();
       document.getElementById('detailModal').classList.add('show');
       document.getElementById('dmBody').scrollTop = 0;

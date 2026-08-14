@@ -55,6 +55,8 @@ function goTo(id, options) {
   if (id === 'recent') renderRecent();
   if (id === 'settings' && typeof PediAsistPreferences !== 'undefined') PediAsistPreferences.renderSettingsPreferences();
   if (id === 'quick-tools-settings' && typeof renderQuickToolsEditor === 'function') renderQuickToolsEditor();
+  if (id === 'patient-profile' && typeof PediAsistPatient !== 'undefined') PediAsistPatient.renderProfile();
+  if (id === 'notes' && typeof PediAsistPatient !== 'undefined') PediAsistPatient.renderNotes();
   return true;
 }
 
